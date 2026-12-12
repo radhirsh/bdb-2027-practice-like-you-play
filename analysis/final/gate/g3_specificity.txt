@@ -1,0 +1,136 @@
+Signal map, all games vs REG only (215 tests):
+  tests with transfer r: all 215, REG 195
+  median transfer r: all 0.022, REG 0.006; r(all, REG) across tests 0.733
+  BH q < .05: all 3, REG 0; q < .10: all 7, REG 2
+
+REG map, tests with q < .10:
+            drill    measure  n_transfer  transfer_r  transfer_lo  transfer_hi  transfer_p  transfer_q  delta_R2  dR2_lo  dR2_hi  reliability
+     DB:BOX_DRILL   peak_acc        77.0      -0.376       -0.549       -0.168       0.001       0.098     0.143   0.085   0.212       -0.001
+WR:GO_ROUTE_RIGHT peak_speed        68.0       0.469        0.267        0.636       0.000       0.098     0.092   0.035   0.159        0.198
+
+Key rows (all games -> REG):
+  all             drill    measure  n_transfer  transfer_r  transfer_lo  transfer_hi  transfer_p  transfer_q  delta_R2  dR2_lo  dR2_hi  reliability
+WR:GO_ROUTE_RIGHT peak_speed        77.0       0.512        0.317        0.664         0.0       0.036      0.09   0.008   0.139        0.198
+  REG WR:GO_ROUTE_RIGHT peak_speed 68.0 0.469 0.267 0.636 0.0 0.098 0.092 0.035 0.159 0.198
+  all                           drill    measure  n_transfer  transfer_r  transfer_lo  transfer_hi  transfer_p  transfer_q  delta_R2  dR2_lo  dR2_hi  reliability
+FORTY_YARD_DASH:FORTY_YARD_DASH peak_speed       346.0       0.248        0.144         0.35         0.0       0.036     0.001    -0.0   0.002        0.954
+  REG FORTY_YARD_DASH:FORTY_YARD_DASH peak_speed 285.0 0.184 0.068 0.3 0.003 0.117 -0.001 -0.002 0.0 0.954
+  all             drill    measure  n_transfer  transfer_r  transfer_lo  transfer_hi  transfer_p  transfer_q  delta_R2  dR2_lo  dR2_hi  reliability
+WR:GAUNTLET_DRILL peak_speed        86.0       0.278        0.071        0.463        0.01       0.197     0.032  -0.022   0.086        0.754
+  REG WR:GAUNTLET_DRILL peak_speed 76.0 0.23 -0.015 0.441 0.064 0.52 -0.004 -0.079 0.05 0.754
+  all                                           drill  measure  n_transfer  transfer_r  transfer_lo  transfer_hi  transfer_p  transfer_q  delta_R2  dR2_lo  dR2_hi  reliability
+DB:BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION peak_acc       108.0       0.171        0.014        0.322       0.038       0.478     0.006  -0.032   0.048        0.548
+  REG DB:BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION peak_acc 77.0 0.044 -0.145 0.235 0.629 0.996 -0.036 -0.088 -0.005 0.548
+
+REG: WR route-drill peak_acc transfer r range: -0.34 to 0.10 (n drills 13, negative 10)
+  most negative:
+                     drill  measure  n_transfer  transfer_r  transfer_lo  transfer_hi  transfer_p  transfer_q  delta_R2  dR2_lo  dR2_hi  reliability
+WR:POST_CORNER_ROUTE_RIGHT peak_acc        60.0      -0.338       -0.533       -0.120       0.003       0.117     0.095   0.051   0.154        0.605
+   WR:OVER_SHOULDER_ADJUST peak_acc        66.0      -0.326       -0.542       -0.090       0.010       0.244     0.106   0.063   0.155        0.456
+      WR:DAGGER_ROUTE_LEFT peak_acc        69.0      -0.228       -0.413       -0.022       0.036       0.390     0.047  -0.041   0.087        0.437
+   WR:COMEBACK_ROUTE_RIGHT peak_acc        61.0      -0.216       -0.366       -0.025       0.033       0.390     0.049   0.016   0.083        0.417
+         WR:GO_ROUTE_RIGHT peak_acc        61.0      -0.201       -0.373       -0.010       0.043       0.441     0.034  -0.002   0.067        0.468
+
+Specificity test on REG map:
+{
+ "primary": {
+  "n_drills": 43,
+  "slope": 0.061363320200838956,
+  "ci_lo": 0.032033848721025424,
+  "ci_hi": 0.09069279168065249,
+  "p_wls": 0.00012969521593065545,
+  "p_perm": 0.0064993500649935,
+  "spearman_rho": 0.34853518574448805,
+  "spearman_p": 0.021992579708186643
+ },
+ "secondary": {
+  "n_rows": 195,
+  "n_drills": 43,
+  "slope": 0.019261197392411132,
+  "ci_lo": 0.007537173957349073,
+  "ci_hi": 0.03098522082747319,
+  "p_cluster": 0.0012819449758487765,
+  "p_perm_shared": 0.12738726127387262,
+  "p_perm_indep": 0.06009399060093991,
+  "spearman_rho": 0.09675247341303803,
+  "spearman_p": 0.1784485598139982
+ },
+ "sens_primary_no40": {
+  "n_drills": 42,
+  "slope": 0.06349883696985158,
+  "ci_lo": 0.02300961772095149,
+  "ci_hi": 0.10398805621875166,
+  "p_wls": 0.002924887473950539,
+  "p_perm": 0.0044995500449955,
+  "spearman_rho": 0.3079977311401021,
+  "spearman_p": 0.04721709253359975
+ },
+ "sens_secondary_no40": {
+  "n_rows": 190,
+  "n_drills": 42,
+  "slope": 0.01859668983601799,
+  "ci_lo": -0.004460392877376998,
+  "ci_hi": 0.04165377254941298,
+  "p_cluster": 0.11392173152861403,
+  "p_perm_shared": 0.141985801419858,
+  "p_perm_indep": 0.101989801019898,
+  "spearman_rho": 0.07162190326974519,
+  "spearman_p": 0.3261063425049425
+ },
+ "sens_primary_GL3": {
+  "n_drills": 43,
+  "slope": 0.06482167707847987,
+  "ci_lo": 0.033942859510395745,
+  "ci_hi": 0.095700494646564,
+  "p_wls": 0.0001241362255083955,
+  "p_perm": 0.0033996600339966003,
+  "spearman_rho": 0.3181818181818182,
+  "spearman_p": 0.03758448938593048
+ },
+ "sens_secondary_GL3": {
+  "n_rows": 195,
+  "n_drills": 43,
+  "slope": 0.018387438888773176,
+  "ci_lo": 0.004599523810460991,
+  "ci_hi": 0.03217535396708536,
+  "p_cluster": 0.008954399014489913,
+  "p_perm_shared": 0.14958504149585042,
+  "p_perm_indep": 0.0801919808019198,
+  "spearman_rho": 0.07106686429766321,
+  "spearman_p": 0.3235135704011915
+ },
+ "sens_primary_OLS": {
+  "n_drills": 43,
+  "slope": 0.06444863846876228,
+  "ci_lo": 0.0230520428206709,
+  "ci_hi": 0.10584523411685366,
+  "p_wls": 0.0030944270166833898,
+  "p_perm": 0.0035996400359964,
+  "spearman_rho": 0.34853518574448805,
+  "spearman_p": 0.021992579708186643
+ },
+ "decision": {
+  "passes": true,
+  "supported_across_measures": false
+ },
+ "posthoc_leave_out_GO": {
+  "n_drills": 42,
+  "slope": 0.05025561886110764,
+  "ci_lo": 0.024357334541994315,
+  "ci_hi": 0.07615390318022096,
+  "p_wls": 0.00033617711339056804,
+  "p_perm": 0.012898710128987101,
+  "spearman_rho": 0.30167733571023425,
+  "spearman_p": 0.05218637870158229
+ },
+ "posthoc_leave_out_GO_+_FORTY": {
+  "n_drills": 41,
+  "slope": 0.03813457508540355,
+  "ci_lo": 0.0013506622336359742,
+  "ci_hi": 0.07491848793717112,
+  "p_wls": 0.04253101054707402,
+  "p_perm": 0.042195780421957804,
+  "spearman_rho": 0.2560975609756098,
+  "spearman_p": 0.10605230934519894
+ }
+}

@@ -1,0 +1,101 @@
+====================================================================================================
+GO-ROUTE SPEED - final analyses #2, #4, #5 (verdict2)
+====================================================================================================
+
+Combine: 104 GO_ROUTE_RIGHT attempts by 97 WRs; tracked 40 for 93 WRs.
+Game: 36,386 regular-season WR player-plays, 82 WRs; 34,807 routes.
+
+====================================================================================================
+#2  FROZEN PRIMARY: z(g_top) ~ z(go) + z(forty) + z(weight), WRs, HC3
+====================================================================================================
+  Primary (forty + weight)                             n= 63  beta=+0.338 [+0.089,+0.586]  p(HC3)=0.0086  p(OLS)=0.0109  partial r=+0.324
+  coefficients also: forty -0.190, combine_weight -0.055
+  sample: 63 WRs, classes {2023: 24, 2024: 24, 2025: 15}, undrafted 7; raw-units slope +0.584 yd/s per yd/s
+  Freedman-Lane permutation (10,000, HC3 t=2.72): p = 0.0071
+  partial r = +0.324, bootstrap 95% CI [+0.109, +0.529] (5,000 player resamples)
+  LOCO (leave one draft class out): dSSE = +0.985 (yd/s)^2 = +6.6% of base SSE [-18.5, +29.5]; as out-of-sample dR2 +0.065 [-0.192, +0.315] (2,000 class-stratified bootstraps)
+
+  Control sets on a COMMON n (all of tracked-40 peak, 10-yd split, height, pick present):
+  Forty + weight (common n)                            n= 61  beta=+0.311 [+0.063,+0.560]  p(HC3)=0.0148  p(OLS)=0.0205  partial r=+0.301
+  + tracked-40 peak                                    n= 61  beta=+0.349 [+0.076,+0.622]  p(HC3)=0.0131  p(OLS)=0.0144  partial r=+0.320
+  + 10-yd split                                        n= 61  beta=+0.298 [+0.039,+0.557]  p(HC3)=0.0248  p(OLS)=0.0284  partial r=+0.288
+  + height                                             n= 61  beta=+0.312 [+0.060,+0.563]  p(HC3)=0.0161  p(OLS)=0.0210  partial r=+0.302
+  + log pick                                           n= 61  beta=+0.303 [+0.071,+0.534]  p(HC3)=0.0113  p(OLS)=0.0190  partial r=+0.307
+  All four added                                       n= 61  beta=+0.310 [+0.046,+0.574]  p(HC3)=0.0223  p(OLS)=0.0267  partial r=+0.299
+  Drafted only (forty + weight)                        n= 56  beta=+0.387 [+0.108,+0.666]  p(HC3)=0.0074  p(OLS)=0.0070  partial r=+0.363
+
+  By draft class (forty + weight):
+  Class 2023                                           n= 24  beta=+0.330 [-0.215,+0.876]  p(HC3)=0.2212  p(OLS)=0.1670  partial r=+0.305
+  Class 2024                                           n= 24  beta=+0.075 [-0.484,+0.634]  p(HC3)=0.7822  p(OLS)=0.7668  partial r=+0.067
+  Class 2025                                           n= 15  beta=+0.642 [-0.042,+1.325]  p(HC3)=0.0632  p(OLS)=0.0297  partial r=+0.601
+  Without class 2023                                   n= 39  beta=+0.413 [+0.007,+0.819]  p(HC3)=0.0465  p(OLS)=0.0160  partial r=+0.393
+  Without class 2024                                   n= 39  beta=+0.387 [+0.012,+0.762]  p(HC3)=0.0433  p(OLS)=0.0226  partial r=+0.374
+  Without class 2025                                   n= 48  beta=+0.252 [-0.032,+0.537]  p(HC3)=0.0811  p(OLS)=0.1128  partial r=+0.237
+
+  Opportunity-neutral outcomes (same predictor set; plays per game added as a control):
+  p90 route top speed, all routes                      n= 66  beta=+0.293 [+0.102,+0.485]  p(HC3)=0.0033  p(OLS)=0.0096  partial r=+0.321
+  p90 route top speed, all routes | plays/game         n= 66  beta=+0.318 [+0.124,+0.512]  p(HC3)=0.0017  p(OLS)=0.0067  partial r=+0.338
+  p90, no-catch routes                                 n= 51  beta=+0.203 [-0.061,+0.467]  p(HC3)=0.1286  p(OLS)=0.1154  partial r=+0.228
+  p90, no-catch routes | plays/game                    n= 51  beta=+0.272 [+0.065,+0.478]  p(HC3)=0.0110  p(OLS)=0.0270  partial r=+0.319
+  p90, GO routes only                                  n= 58  beta=+0.249 [-0.044,+0.541]  p(HC3)=0.0939  p(OLS)=0.0514  partial r=+0.262
+  p90, GO routes only | plays/game                     n= 58  beta=+0.296 [+0.005,+0.586]  p(HC3)=0.0465  p(OLS)=0.0225  partial r=+0.307
+  g_top | plays/game                                   n= 63  beta=+0.220 [+0.035,+0.406]  p(HC3)=0.0208  p(OLS)=0.0334  partial r=+0.275
+
+  PROVENANCE: selected post hoc from the audit signal map: 215 drill-measure -> game tests, 3 with BH q < .05. WR go-route peak speed: r 0.51 (n 77), q 0.036, rank 1-tied by p; median test r +0.02. The audit sample (n 77) used a different game filter from this frozen WR sample (n 63); the p-values above are not corrected for that selection.
+
+====================================================================================================
+#4  RELIABILITY BOUND
+====================================================================================================
+  Test-retest, WRs with two go reps: n=7, r = 0.85 (Fisher 95% CI 0.26 to 0.98); mean rep diff +0.06 yd/s
+  Straight-stem medians by drill (stem length yd / stem top yd/s / share with a break):
+    CIRCUS_ROUTE_LEFT           12.4   8.20  1.00  n=37.0
+    COMEBACK_ROUTE_RIGHT        17.3   8.07  1.00  n=97.0
+    CURL_ROUTE_RIGHT            11.7   6.93  1.00  n=102.0
+    DAGGER_ROUTE_LEFT           17.0   8.17  1.00  n=106.0
+    GAUNTLET_DRILL              50.4   8.76  1.00  n=106.0
+    GO_ROUTE_RIGHT              55.8  10.13  0.09  n=97.0
+    OVER_SHOULDER_ADJUST        35.7   7.54  0.13  n=99.0
+    POST_CORNER_ROUTE_LEFT      13.4   7.97  1.00  n=69.0
+    POST_CORNER_ROUTE_RIGHT     24.3   9.15  0.98  n=95.0
+    RED_ZONE_FADE_RIGHT         17.6   6.38  0.12  n=97.0
+    SLANT_ROUTE_LEFT             7.3   6.49  0.89  n=106.0
+    SLOT_SAIL_ROUTE_RIGHT       12.9   7.42  0.99  n=97.0
+    SLOT_STRIKE_ROUTE_LEFT       7.2   4.97  1.00  n=100.0
+    SPEED_OUT_LEFT              10.7   7.01  1.00  n=31.0
+    SPEED_OUT_ROUTE_LEFT        10.5   6.84  1.00  n=75.0
+  Pre-specified forms rule (route drills with a break, median stem >= 15 yd): ['COMEBACK_ROUTE_RIGHT', 'DAGGER_ROUTE_LEFT', 'POST_CORNER_ROUTE_RIGHT']
+  Game g_top reliability (odd/even games, Spearman-Brown, >= 10 games): 0.88 (n=68)
+  POST_CORNER_RIGHT + COMEBACK (verdict)     r(go,form)=0.24,0.32  rel=0.28 [0.16,0.39]  disattenuated r 0.87 [0.49,1.35] (raw 0.43); partial 0.65 [0.22,1.18] (obs 0.32);  R75=7.6 [4.6,15.8]  triad=1.60 (r forms 0.05)
+  Rule-based forms COMEBACK+DAGGER+POST      r(go,form)=0.32,-0.02,0.24  rel=0.18 [0.07,0.28]  disattenuated r 1.08 [0.57,1.94] (raw 0.43); partial 0.80 [0.23,1.66] (obs 0.32);  R75=13.3 [7.5,40.1]
+  COMEBACK_ROUTE_RIGHT                       r(go,form)=0.32  rel=0.32 [0.11,0.51]  disattenuated r 0.81 [0.44,1.47] (raw 0.43); partial 0.61 [0.18,1.23] (obs 0.32);  R75=6.3 [2.9,24.4]
+  DAGGER_ROUTE_LEFT                          r(go,form)=-0.02  rel=-0.02 [-0.21,0.19]  disattenuated r nan [0.66,10.39] (raw 0.43); partial nan [0.30,8.40] (obs 0.32);  R75=inf [12.6,nan]
+  POST_CORNER_ROUTE_RIGHT                    r(go,form)=0.24  rel=0.24 [0.03,0.42]  disattenuated r 0.94 [0.47,2.13] (raw 0.43); partial 0.70 [0.18,1.69] (obs 0.32);  R75=9.4 [4.1,85.5]
+  Test-retest bound: rel 0.85 -> R75 0.54 reps; disattenuated raw r 0.50, partial 0.37
+
+====================================================================================================
+#5  SHRUNK PSOE (empirical Bayes) + animation cases
+====================================================================================================
+  Expected route top speed = 17.28 -1.47*forty -0.0078*weight (fit on 54 WRs with >= 5 games, R2 0.40)
+  within-player game SD 0.47 yd/s; between-player SD (tau) 0.20 yd/s; 68 WRs ranked
+  r(Go-Route Speed, shrunk PSOE) = +0.32 (n=60)
+            display_name  draft_year  forty     go  draft_overall_pick  career_offensive_snaps  games  psoe_raw  psoe  lo80  hi80
+nfl_id                                                                                                                           
+55965         Tre Tucker        2023   4.40  10.63               100.0                    2260     44      0.33  0.29  0.21  0.38
+58275       Isaac TeSlaa        2025   4.43  10.41                70.0                     437     11      0.44  0.29  0.15  0.44
+56109       Jalen Brooks        2023   4.69   9.66               244.0                     558     13      0.39  0.28  0.14  0.42
+55959     Michael Wilson        2023   4.58  10.29                94.0                    2454     46      0.27  0.25  0.16  0.33
+55928        Marvin Mims        2023   4.38  10.50                63.0                    1059     38      0.25  0.22  0.13  0.31
+58315        Arian Smith        2025   4.36  10.30               110.0                     374      8      0.34  0.21  0.04  0.37
+57144       Brian Thomas        2024   4.33  10.81                23.0                    1561     31      0.23  0.19  0.09  0.29
+57223      Troy Franklin        2024   4.41  10.34               102.0                    1057     30      0.20  0.17  0.07  0.27
+58279         Pat Bryant        2025   4.61  10.08                74.0                     477     12      0.23  0.16  0.01  0.30
+56060         A.T. Perry        2023   4.47  10.13               195.0                     343      8      0.26  0.15 -0.01  0.32
+57336      Ryan Flournoy        2024   4.44  10.42               216.0                     635     13     -0.34 -0.24 -0.38 -0.10
+57152     Ricky Pearsall        2024   4.41  10.42                31.0                     935     20     -0.30 -0.24 -0.36 -0.12
+57304   Malik Washington        2024   4.47  10.08               184.0                     977     28     -0.45 -0.38 -0.48 -0.28
+58341      Elic Ayomanor        2025   4.44  10.10               136.0                     787     16     -0.52 -0.39 -0.52 -0.26
+57277      Jamari Thrash        2024   4.46   9.85               156.0                     360     12     -0.63 -0.44 -0.58 -0.29
+  Animation case: Trey Palmer (56056) forty 4.33, go 10.97, g_top 9.48, games 32; Combine 6414e684e3d8e72dcdcb4f59-2023; GO play 2023091706/1882
+  Animation case: Adonai Mitchell (57173) forty 4.34, go 9.99, g_top 9.23, games 33; Combine 20240302100700_1709415671089_000; GO play 2024091504/3389
+
+Wrote: results.txt, robustness.csv, reliability.csv, psoe_leaderboard.csv, animation_cases.json, wr_goroute.parquet, 4 figures, cache/wr_game_player_play.parquet

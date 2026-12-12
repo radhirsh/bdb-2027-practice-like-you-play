@@ -1,0 +1,47 @@
+DB game plays by season_type: {'REG': 44442, 'PRE': 8845, 'POST': 2589}
+  with a backpedal transition (b_speed notna): {'REG': 24380, 'PRE': 4860, 'POST': 1494}
+
+Clip duration (s) median by drill x year:
+draft_year                                     2023   2024   2025
+drill_name                                                       
+BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL         7.00   6.20   6.50
+BACK_PEDAL_AND_REACT                          10.85  10.55   9.95
+BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION  11.50   5.90  10.00
+Measured BP attempts by drill x year:
+year   2023  2024  2025
+drill                  
+bp45     69    99    73
+bp90     35    51    38
+BP45 raw bp_speed / v05 / t_bp median by year:
+      bp_speed   v05  t_bp
+year                      
+2023      6.36  6.45   3.2
+2024      5.89  6.00   2.9
+2025      5.63  5.91   2.6
+
+                                              test                games              combine   n   beta      lo     hi      p  p_perm
+LINK1 BP45 backpedal speed -> game backpedal speed all games (original)          all BP reps 102 0.2258  0.0528 0.3989 0.0105     NaN
+                   PRIMARY Combine Drive -> DRIVE+ all games (original)          all BP reps 102 0.2203  0.0113 0.4294 0.0389  0.0230
+LINK1 BP45 backpedal speed -> game backpedal speed all games (original) excl. 2024 BP45 reps  59 0.1217 -0.1139 0.3573 0.3113     NaN
+                   PRIMARY Combine Drive -> DRIVE+ all games (original) excl. 2024 BP45 reps 102 0.1739 -0.0451 0.3929 0.1196  0.0743
+LINK1 BP45 backpedal speed -> game backpedal speed all games (original)      drop 2024 class  59 0.1245 -0.1109 0.3599 0.2999     NaN
+                   PRIMARY Combine Drive -> DRIVE+ all games (original)      drop 2024 class  59 0.1529 -0.1694 0.4751 0.3526  0.2398
+LINK1 BP45 backpedal speed -> game backpedal speed             REG only          all BP reps  71 0.1977  0.0063 0.3891 0.0429     NaN
+                   PRIMARY Combine Drive -> DRIVE+             REG only          all BP reps  71 0.2646 -0.0290 0.5581 0.0773  0.0263
+LINK1 BP45 backpedal speed -> game backpedal speed             REG only      class 2023 only  23 0.1114 -0.2356 0.4583 0.5292     NaN
+LINK1 BP45 backpedal speed -> game backpedal speed             REG only      class 2024 only  27 0.4516  0.1276 0.7756 0.0063     NaN
+LINK1 BP45 backpedal speed -> game backpedal speed             REG only      class 2025 only  21 0.2002 -0.3179 0.7182 0.4489     NaN
+LINK1 BP45 backpedal speed -> game backpedal speed             REG only excl. 2024 BP45 reps  44 0.0793 -0.1580 0.3166 0.5124     NaN
+                   PRIMARY Combine Drive -> DRIVE+             REG only excl. 2024 BP45 reps  71 0.2291 -0.0910 0.5493 0.1607  0.0569
+LINK1 BP45 backpedal speed -> game backpedal speed             REG only      drop 2024 class  44 0.0822 -0.1554 0.3199 0.4977     NaN
+                   PRIMARY Combine Drive -> DRIVE+             REG only      drop 2024 class  44 0.2490 -0.0503 0.5482 0.1029  0.1102
+
+REG-only analytic transitions (primary, n_bp>=30 players): 24095
+
+BP45 two-rep (one per break side) reliability of v0.5 z (ICC(2,1) absolute) and R75:
+  all classes:  {'n': 119, 'icc_a': np.float64(0.209), 'icc_lo': np.float64(0.01), 'icc_hi': np.float64(0.409), 'R75': np.float64(11.376), 'R75_lo': np.float64(4.334), 'R75_hi': np.float64(288.15)}
+  excl. 2024 BP45:  {'n': 70, 'icc_a': np.float64(0.146), 'icc_lo': np.float64(-0.147), 'icc_hi': np.float64(0.43), 'R75': np.float64(17.575), 'R75_lo': np.float64(3.975), 'R75_hi': inf}
+BP45 backpedal-speed reliability (bp_speed z):
+  all classes:  {'n': 119, 'icc_a': np.float64(0.251), 'icc_lo': np.float64(0.057), 'icc_hi': np.float64(0.424), 'R75': np.float64(8.959), 'R75_lo': np.float64(4.081), 'R75_hi': np.float64(49.458)}
+  excl. 2024 BP45:  {'n': 70, 'icc_a': np.float64(0.211), 'icc_lo': np.float64(-0.041), 'icc_hi': np.float64(0.457), 'R75': np.float64(11.202), 'R75_lo': np.float64(3.561), 'R75_hi': inf}
+DRIVE+ split-half (SB) reliability REG only: 0.761

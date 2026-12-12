@@ -1,0 +1,24 @@
+# r2_drill_confound: is Go-Route Speed a ball-timing artefact? (Combine GO_ROUTE_RIGHT reps)
+Reps kept: 105 (98 WRs); best reps of the 63 model WRs:
+  distance from first step to peak: median 32.0 yd (IQR 29.3-35.2); time to peak median 4.3 s; rep length median 55.8 yd
+  share of best reps whose peak comes in the first 30 yd: 32%; first 25 yd: 2%
+
+Ball-tracked reps (2025 only): 29 reps by 29 WRs; caught 21, not caught 8
+  ball released at median 17.3 yd of the route (IQR 15.9-19.0), 2.8 s after the first step; arrives at median 44.1 yd, 5.6 s
+  peak comes before ball arrival in 100% of reps (29/29), median 1.6 s before; before the release in 0%
+  speed lost between peak and arrival: median 1.34 yd/s
+  peak, caught vs not caught reps: median 10.08 vs 10.12 yd/s; Mann-Whitney p 0.65
+  r(peak, pre-release peak) = 0.62; r(peak, release distance) = +0.12; r(peak, arrival time) = -0.05
+
+Frozen model with Go-Route Speed replaced by a stem-only version (max speed in the first N yd of the path):
+  frozen (full-rep peak)             beta +0.338 [+0.089, +0.586], p(HC3) 0.0086, perm p 0.0064, n 63
+  first 15 yd                        beta +0.152 [-0.098, +0.403], p(HC3) 0.2278, perm p 0.2128, n 63;  r with full peak 0.56
+  first 20 yd                        beta +0.170 [-0.087, +0.427], p(HC3) 0.1912, perm p 0.1733, n 63;  r with full peak 0.63
+  first 25 yd                        beta +0.252 [-0.044, +0.548], p(HC3) 0.0937, perm p 0.0822, n 63;  r with full peak 0.78
+  first 30 yd                        beta +0.339 [+0.048, +0.630], p(HC3) 0.0234, perm p 0.0184, n 63;  r with full peak 0.94
+  (2025 median release point: 17.3 yd, so the first-17 yd version ends before a typical throw)
+
+2025 model WRs: best rep caught 8 of 15 (ball-tracked 12).
+  best rep caught: n 8, raw slope +1.46 yd/s per yd/s (frozen-sample raw slope +0.58)
+  best rep not caught: n 4, raw slope +0.88 yd/s per yd/s (frozen-sample raw slope +0.58)
+  2025 model WRs with a ball-tracked rep: 12

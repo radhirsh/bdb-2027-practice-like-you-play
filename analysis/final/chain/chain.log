@@ -1,0 +1,133 @@
+get-off sign check: corr(player_get_off, in-game v05) sign = -1 (negative -> get-off is a time; negated)
+
+=== LINK 1  Combine X -> in-game trait M (SD/SD) ===
+group            X           M      b     lo    hi     p   n    ok
+ WRTE    forty_spd m_v10_route  0.061 -0.137 0.260 0.543  83 False
+ WRTE      ten_spd m_v10_route  0.048 -0.136 0.232 0.611  83 False
+ WRTE      c40_top m_v10_route  0.053 -0.183 0.289 0.661  82 False
+   WR           go m_route_top  0.459  0.274 0.644 0.000  68  True
+   WR     gauntlet m_route_med  0.017 -0.276 0.310 0.908  68 False
+ RUSH    forty_spd  m_v10_rush  0.240 -0.112 0.593 0.181  66 False
+ RUSH      ten_spd  m_v10_rush  0.271 -0.027 0.569 0.075  66 False
+ RUSH      c40_top  m_v10_rush  0.170 -0.181 0.521 0.343  65 False
+ RUSH       pr_v05    m_getoff -0.057 -0.233 0.119 0.527  79 False
+   DB    forty_spd   m_v10_cov  0.135 -0.121 0.392 0.300  62 False
+   DB      ten_spd   m_v10_cov  0.082 -0.159 0.323 0.503  62 False
+   DB      c40_top   m_v10_cov  0.107 -0.168 0.381 0.446  61 False
+   DB c45_bp_speed  m_bp_speed  0.226  0.053 0.399 0.011 102  True
+   OL    forty_spd    m_v10_pp  0.018 -0.130 0.166 0.811  56 False
+   OL      ten_spd    m_v10_pp  0.025 -0.130 0.179 0.754  56 False
+   OL      c40_top    m_v10_pp  0.028 -0.113 0.169 0.697  56 False
+
+=== LINK 2  M -> production (SD/SD; Holm over 30 tests) ===
+group           M           Y      b     lo     hi     p   n  p_holm    ok
+ WRTE m_v10_route         soe  0.023 -0.515  0.561 0.933  91   1.000 False
+ WRTE m_v10_route        yprr  0.072 -0.253  0.397 0.665  91   1.000 False
+ WRTE m_v10_route        tprr -0.019 -0.371  0.333 0.915  91   1.000 False
+ WRTE m_v10_route       gs_ps -0.214 -0.465  0.037 0.095  91   1.000 False
+ WRTE m_v10_route  snap_share -0.227 -0.513  0.058 0.119  91   1.000 False
+   WR m_route_top         soe -0.022 -0.292  0.248 0.873  75   1.000 False
+   WR m_route_top        yprr  0.297  0.101  0.494 0.003  68   0.086  True
+   WR m_route_top        tprr  0.186 -0.034  0.407 0.098  68   1.000 False
+   WR m_route_top       gs_ps  0.366  0.213  0.519 0.000  76   0.000  True
+   WR m_route_top  snap_share  0.461  0.298  0.624 0.000  76   0.000  True
+   WR m_route_med         soe  0.087 -0.202  0.377 0.555  68   1.000 False
+   WR m_route_med        yprr -0.178 -0.556  0.200 0.355  68   1.000 False
+   WR m_route_med        tprr -0.308 -0.615 -0.001 0.050  68   1.000  True
+   WR m_route_med       gs_ps -0.311 -0.519 -0.104 0.003  68   0.089  True
+   WR m_route_med  snap_share -0.321 -0.542 -0.100 0.004  68   0.113  True
+ RUSH  m_v10_rush pressure_oe  0.345 -0.078  0.769 0.110  82   1.000 False
+ RUSH  m_v10_rush       gs_ps -0.012 -0.383  0.360 0.951  82   1.000 False
+ RUSH  m_v10_rush  snap_share  0.173 -0.149  0.494 0.292  82   1.000 False
+ RUSH    m_getoff pressure_oe  0.251 -0.050  0.552 0.102  82   1.000 False
+ RUSH    m_getoff       gs_ps -0.161 -0.413  0.091 0.210  82   1.000 False
+ RUSH    m_getoff  snap_share -0.164 -0.432  0.103 0.229  82   1.000 False
+   DB   m_v10_cov   tackle_oe  0.095 -0.210  0.401 0.541  71   1.000 False
+   DB   m_v10_cov       gs_ps -0.078 -0.254  0.098 0.383  72   1.000 False
+   DB   m_v10_cov  snap_share -0.028 -0.210  0.154 0.765  72   1.000 False
+   DB  m_bp_speed   tackle_oe -0.032 -0.280  0.216 0.800  71   1.000 False
+   DB  m_bp_speed       gs_ps -0.126 -0.243 -0.008 0.036 102   0.861  True
+   DB  m_bp_speed  snap_share -0.146 -0.274 -0.018 0.026 102   0.641  True
+   OL    m_v10_pp       pa_oe -0.093 -0.424  0.239 0.585  70   1.000 False
+   OL    m_v10_pp       gs_ps -0.049 -0.478  0.379 0.822  70   1.000 False
+   OL    m_v10_pp  snap_share -0.047 -0.496  0.402 0.837  70   1.000 False
+
+=== MEDIATION  a*b, bootstrap 2000 ===
+group            X           M           Y   n      a  b_adjX   b_lo   b_hi  indirect  ind_lo  ind_hi  total  tot_lo  tot_hi  link1_ok  link2_ok  link2_p_holm  complete  complete_holm
+ WRTE    forty_spd m_v10_route         soe  83  0.061   0.020 -0.452  0.502     0.001  -0.056   0.068 -0.004  -0.312   0.330     False     False         1.000     False          False
+ WRTE    forty_spd m_v10_route        yprr  83  0.061   0.115 -0.233  0.490     0.007  -0.036   0.066  0.126  -0.201   0.459     False     False         1.000     False          False
+ WRTE    forty_spd m_v10_route        tprr  83  0.061   0.004 -0.388  0.358     0.000  -0.047   0.046  0.054  -0.263   0.379     False     False         1.000     False          False
+ WRTE    forty_spd m_v10_route       gs_ps  83  0.055  -0.210 -0.465  0.065    -0.011  -0.070   0.037 -0.021  -0.311   0.246     False     False         1.000     False          False
+ WRTE    forty_spd m_v10_route  snap_share  83  0.055  -0.218 -0.482  0.095    -0.012  -0.079   0.038 -0.074  -0.365   0.234     False     False         1.000     False          False
+ WRTE      ten_spd m_v10_route         soe  83  0.048   0.004 -0.438  0.471     0.000  -0.028   0.070  0.230  -0.021   0.515     False     False         1.000     False          False
+ WRTE      ten_spd m_v10_route        yprr  83  0.048   0.123 -0.233  0.508     0.006  -0.040   0.053 -0.004  -0.269   0.265     False     False         1.000     False          False
+ WRTE      ten_spd m_v10_route        tprr  83  0.048   0.010 -0.406  0.369     0.000  -0.030   0.045 -0.026  -0.323   0.322     False     False         1.000     False          False
+ WRTE      ten_spd m_v10_route       gs_ps  83  0.045  -0.213 -0.470  0.055    -0.010  -0.061   0.036  0.031  -0.222   0.323     False     False         1.000     False          False
+ WRTE      ten_spd m_v10_route  snap_share  83  0.045  -0.225 -0.497  0.086    -0.010  -0.065   0.036  0.036  -0.200   0.325     False     False         1.000     False          False
+ WRTE      c40_top m_v10_route         soe  82  0.053   0.019 -0.473  0.494     0.001  -0.059   0.078  0.035  -0.288   0.354     False     False         1.000     False          False
+ WRTE      c40_top m_v10_route        yprr  82  0.053   0.121 -0.223  0.506     0.006  -0.045   0.065 -0.002  -0.307   0.258     False     False         1.000     False          False
+ WRTE      c40_top m_v10_route        tprr  82  0.053   0.008 -0.404  0.343     0.000  -0.046   0.056 -0.019  -0.303   0.257     False     False         1.000     False          False
+ WRTE      c40_top m_v10_route       gs_ps  82  0.048  -0.214 -0.466  0.072    -0.010  -0.085   0.045  0.011  -0.222   0.254     False     False         1.000     False          False
+ WRTE      c40_top m_v10_route  snap_share  82  0.048  -0.225 -0.503  0.110    -0.011  -0.075   0.048 -0.014  -0.277   0.245     False     False         1.000     False          False
+   WR           go m_route_top         soe  67  0.488  -0.043 -0.317  0.296    -0.021  -0.150   0.169  0.103  -0.069   0.284      True     False         1.000     False          False
+   WR           go m_route_top        yprr  60  0.515   0.240  0.032  0.479     0.124   0.017   0.248  0.240  -0.009   0.524      True      True         0.086      True          False
+   WR           go m_route_top        tprr  60  0.515   0.137 -0.127  0.415     0.070  -0.067   0.217  0.132  -0.096   0.369      True     False         1.000     False          False
+   WR           go m_route_top       gs_ps  68  0.383   0.368  0.201  0.532     0.141   0.058   0.235  0.169  -0.017   0.391      True      True         0.000      True           True
+   WR           go m_route_top  snap_share  68  0.383   0.519  0.334  0.697     0.199   0.087   0.323  0.166  -0.026   0.364      True      True         0.000      True           True
+   WR     gauntlet m_route_med         soe  68  0.017   0.086 -0.169  0.362     0.001  -0.044   0.048  0.052  -0.199   0.304     False     False         1.000     False          False
+   WR     gauntlet m_route_med        yprr  68  0.017  -0.180 -0.573  0.142    -0.003  -0.090   0.067  0.098  -0.191   0.365     False     False         1.000     False          False
+   WR     gauntlet m_route_med        tprr  68  0.017  -0.311 -0.647 -0.045    -0.005  -0.124   0.103  0.146  -0.129   0.422     False      True         1.000     False          False
+   WR     gauntlet m_route_med       gs_ps  68  0.017  -0.314 -0.534 -0.118    -0.005  -0.095   0.092  0.115  -0.083   0.324     False      True         0.089     False          False
+   WR     gauntlet m_route_med  snap_share  68  0.017  -0.323 -0.521 -0.115    -0.005  -0.093   0.098  0.116  -0.089   0.324     False      True         0.113     False          False
+ RUSH    forty_spd  m_v10_rush pressure_oe  66  0.240   0.299 -0.282  0.798     0.072  -0.070   0.302  0.309  -0.082   0.711     False     False         1.000     False          False
+ RUSH    forty_spd  m_v10_rush       gs_ps  66  0.121   0.060 -0.344  0.431     0.007  -0.054   0.115  0.281  -0.171   0.755     False     False         1.000     False          False
+ RUSH    forty_spd  m_v10_rush  snap_share  66  0.121   0.135 -0.163  0.494     0.016  -0.035   0.125  0.386  -0.020   0.833     False     False         1.000     False          False
+ RUSH      ten_spd  m_v10_rush pressure_oe  66  0.271   0.311 -0.259  0.808     0.084  -0.055   0.280  0.225  -0.175   0.542     False     False         1.000     False          False
+ RUSH      ten_spd  m_v10_rush       gs_ps  66  0.178   0.070 -0.328  0.490     0.012  -0.063   0.134  0.117  -0.280   0.471     False     False         1.000     False          False
+ RUSH      ten_spd  m_v10_rush  snap_share  66  0.178   0.135 -0.196  0.511     0.024  -0.042   0.140  0.245  -0.094   0.582     False     False         1.000     False          False
+ RUSH      c40_top  m_v10_rush pressure_oe  65  0.170   0.325 -0.247  0.824     0.055  -0.064   0.246  0.184  -0.208   0.556     False     False         1.000     False          False
+ RUSH      c40_top  m_v10_rush       gs_ps  65  0.100   0.053 -0.335  0.429     0.005  -0.057   0.082  0.337  -0.093   0.816     False     False         1.000     False          False
+ RUSH      c40_top  m_v10_rush  snap_share  65  0.100   0.127 -0.192  0.462     0.013  -0.046   0.097  0.434   0.009   0.895     False     False         1.000     False          False
+ RUSH       pr_v05    m_getoff pressure_oe  79 -0.057   0.260 -0.049  0.546    -0.015  -0.089   0.025  0.103  -0.118   0.380     False     False         1.000     False          False
+ RUSH       pr_v05    m_getoff       gs_ps  79 -0.038  -0.165 -0.445  0.088     0.006  -0.027   0.047  0.087  -0.125   0.281     False     False         1.000     False          False
+ RUSH       pr_v05    m_getoff  snap_share  79 -0.038  -0.153 -0.442  0.107     0.006  -0.033   0.037  0.006  -0.187   0.183     False     False         1.000     False          False
+   DB    forty_spd   m_v10_cov   tackle_oe  61  0.119   0.084 -0.223  0.388     0.010  -0.044   0.065 -0.045  -0.325   0.285     False     False         1.000     False          False
+   DB    forty_spd   m_v10_cov       gs_ps  62  0.147  -0.059 -0.265  0.147    -0.009  -0.051   0.037 -0.085  -0.354   0.148     False     False         1.000     False          False
+   DB    forty_spd   m_v10_cov  snap_share  62  0.147  -0.007 -0.215  0.212    -0.001  -0.043   0.047 -0.116  -0.367   0.132     False     False         1.000     False          False
+   DB      ten_spd   m_v10_cov   tackle_oe  61  0.060   0.074 -0.223  0.382     0.004  -0.035   0.053  0.056  -0.167   0.257     False     False         1.000     False          False
+   DB      ten_spd   m_v10_cov       gs_ps  62  0.080  -0.076 -0.272  0.127    -0.006  -0.041   0.022  0.098  -0.104   0.305     False     False         1.000     False          False
+   DB      ten_spd   m_v10_cov  snap_share  62  0.080  -0.028 -0.236  0.176    -0.002  -0.035   0.029  0.082  -0.155   0.309     False     False         1.000     False          False
+   DB      c40_top   m_v10_cov   tackle_oe  60  0.096   0.121 -0.162  0.416     0.012  -0.043   0.078 -0.088  -0.329   0.179     False     False         1.000     False          False
+   DB      c40_top   m_v10_cov       gs_ps  61  0.101  -0.023 -0.222  0.193    -0.002  -0.038   0.045 -0.208  -0.425   0.007     False     False         1.000     False          False
+   DB      c40_top   m_v10_cov  snap_share  61  0.101   0.014 -0.196  0.238     0.001  -0.030   0.058 -0.214  -0.427   0.006     False     False         1.000     False          False
+   DB c45_bp_speed  m_bp_speed   tackle_oe  71  0.185  -0.059 -0.259  0.233    -0.011  -0.073   0.039  0.137  -0.102   0.367      True     False         1.000     False          False
+   DB c45_bp_speed  m_bp_speed       gs_ps 102  0.213  -0.125 -0.257 -0.026    -0.027  -0.058  -0.003 -0.027  -0.186   0.132      True      True         0.861      True          False
+   DB c45_bp_speed  m_bp_speed  snap_share 102  0.213  -0.144 -0.296 -0.027    -0.031  -0.068  -0.003 -0.038  -0.205   0.134      True      True         0.641      True          False
+   OL    forty_spd    m_v10_pp       pa_oe  56  0.018  -0.101 -0.581  0.487    -0.002  -0.039   0.049 -0.092  -0.323   0.100     False     False         1.000     False          False
+   OL    forty_spd    m_v10_pp       gs_ps  56  0.007  -0.108 -0.591  0.670    -0.001  -0.050   0.058  0.086  -0.162   0.300     False     False         1.000     False          False
+   OL    forty_spd    m_v10_pp  snap_share  56  0.007  -0.153 -0.622  0.586    -0.001  -0.051   0.059  0.038  -0.209   0.256     False     False         1.000     False          False
+   OL      ten_spd    m_v10_pp       pa_oe  56  0.025  -0.103 -0.570  0.519    -0.003  -0.058   0.031 -0.053  -0.307   0.148     False     False         1.000     False          False
+   OL      ten_spd    m_v10_pp       gs_ps  56  0.021  -0.110 -0.601  0.658    -0.002  -0.077   0.037  0.060  -0.190   0.286     False     False         1.000     False          False
+   OL      ten_spd    m_v10_pp  snap_share  56  0.021  -0.153 -0.607  0.589    -0.003  -0.070   0.037  0.021  -0.216   0.258     False     False         1.000     False          False
+   OL      c40_top    m_v10_pp       pa_oe  56  0.028  -0.096 -0.582  0.538    -0.003  -0.037   0.056 -0.100  -0.330   0.084     False     False         1.000     False          False
+   OL      c40_top    m_v10_pp       gs_ps  56  0.017  -0.111 -0.557  0.581    -0.002  -0.033   0.065  0.089  -0.151   0.309     False     False         1.000     False          False
+   OL      c40_top    m_v10_pp  snap_share  56  0.017  -0.155 -0.631  0.560    -0.003  -0.036   0.066  0.048  -0.188   0.270     False     False         1.000     False          False
+
+=== SENSITIVITY (exploratory, not pre-specified, not in Holm family) ===
+                                        label group         X           M           Y     a   a_lo  a_hi      b   b_lo   b_hi   b_p   n
+                  route top | routes per game    WR        go m_route_top        yprr 0.281  0.117 0.444  0.097 -0.197  0.390 0.518  68
+route p90 per-route top (opportunity-neutral)    WR        go s_route_p90        yprr 0.362  0.153 0.570 -0.141 -0.457  0.174 0.379  68
+                  route top | routes per game    WR        go m_route_top        tprr 0.281  0.117 0.444 -0.047 -0.310  0.216 0.726  68
+route p90 per-route top (opportunity-neutral)    WR        go s_route_p90        tprr 0.362  0.153 0.570 -0.236 -0.520  0.048 0.104  68
+                  route top | routes per game    WR        go m_route_top         soe 0.281  0.117 0.444  0.030 -0.280  0.341 0.848  75
+route p90 per-route top (opportunity-neutral)    WR        go s_route_p90         soe 0.362  0.153 0.570  0.067 -0.193  0.327 0.613  68
+                  route top | routes per game    WR        go m_route_top       gs_ps 0.281  0.117 0.444 -0.052 -0.195  0.091 0.480  76
+route p90 per-route top (opportunity-neutral)    WR        go s_route_p90       gs_ps 0.362  0.153 0.570 -0.296 -0.513 -0.079 0.007  68
+                  route top | routes per game    WR        go m_route_top  snap_share 0.281  0.117 0.444  0.031 -0.098  0.160 0.636  76
+route p90 per-route top (opportunity-neutral)    WR        go s_route_p90  snap_share 0.362  0.153 0.570 -0.289 -0.526 -0.051 0.017  68
+        rusher v10 on GO reps (debate B def.)  RUSH forty_spd    s_v10_go pressure_oe 0.214 -0.056 0.484  0.691  0.324  1.057 0.000 103
+           rusher v10 on GO reps + forty ctrl  RUSH       NaN    s_v10_go pressure_oe   NaN    NaN   NaN  0.647  0.218  1.076 0.003  81
+        rusher v10 on GO reps (debate B def.)  RUSH forty_spd    s_v10_go       gs_ps 0.214 -0.056 0.484  0.042 -0.285  0.370 0.800 103
+           rusher v10 on GO reps + forty ctrl  RUSH       NaN    s_v10_go       gs_ps   NaN    NaN   NaN -0.018 -0.379  0.344 0.924  81
+        rusher v10 on GO reps (debate B def.)  RUSH forty_spd    s_v10_go  snap_share 0.214 -0.056 0.484  0.045 -0.256  0.346 0.770 103
+           rusher v10 on GO reps + forty ctrl  RUSH       NaN    s_v10_go  snap_share   NaN    NaN   NaN  0.002 -0.323  0.328 0.988  81

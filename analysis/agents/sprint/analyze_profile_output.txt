@@ -1,0 +1,91 @@
+﻿=== 1. Fit quality and reliability ===
+QC attempts 782, players 418, R2 median 0.9953, RMSE median 0.183 m/s (p95 0.302)
+param  n_pairs  r_attempts    SB  r_within_grp  SB_within
+ vmax      364       0.968 0.984         0.849      0.919
+  tau      364       0.478 0.646         0.481      0.649
+   a0      364       0.568 0.725         0.422      0.594
+ prel      364       0.811 0.896         0.490      0.658
+   F0      364       0.808 0.894         0.583      0.737
+ Pmax      364       0.726 0.841         0.629      0.772
+   t0      364       0.311 0.474         0.210      0.348
+
+=== 2. Correlation with stopwatch forty / ten_yd_split (player means) ===
+param    stopwatch   n  r_pooled  r_within_grp
+ vmax        forty 416    -0.965        -0.820
+ vmax ten_yd_split 416    -0.907        -0.492
+  tau        forty 416    -0.105        -0.068
+  tau ten_yd_split 416    -0.058         0.066
+   a0        forty 416    -0.555        -0.237
+   a0 ten_yd_split 416    -0.557        -0.256
+ prel        forty 416    -0.857        -0.527
+ prel ten_yd_split 416    -0.830        -0.421
+   F0        forty 416     0.654        -0.080
+   F0 ten_yd_split 416     0.664        -0.116
+ Pmax        forty 416     0.285        -0.366
+ Pmax ten_yd_split 416     0.339        -0.287
+forty ~ grp + vmax + tau: R2=0.979 (grp only 0.849), n=416
+
+=== 3. Incremental validity beyond stopwatch forty + weight + position (+ pick, class for career) ===
+                                    outcome param   n  b_alone  p_alone  b_forty_only      b  lo_hc3  hi_hc3  lo_boot  hi_boot     p  p_holm   dR2
+             game top speed (mean per game)  vmax 287    0.129    0.036        -0.241 -0.218  -0.430  -0.006   -0.444   -0.025 0.044   1.000 0.015
+             game top speed (mean per game)   tau 287   -0.113    0.064        -0.241 -0.130  -0.243  -0.016   -0.244   -0.020 0.025   1.000 0.016
+             game top speed (mean per game)    a0 287    0.197    0.000        -0.241  0.149   0.041   0.256    0.044    0.258 0.007   0.309 0.020
+             game top speed (mean per game)  prel 287    0.244    0.000        -0.241  0.163   0.043   0.282    0.039    0.278 0.008   0.355 0.019
+             game top speed (mean per game)    F0 287    0.160    0.006        -0.241  0.150   0.035   0.265    0.030    0.257 0.011   0.473 0.018
+             game top speed (mean per game)  Pmax 287    0.212    0.000        -0.241  0.154   0.027   0.280    0.016    0.271 0.017   0.717 0.016
+     in-game speed 1.0 s after snap (WR/TE)  vmax 116    0.199    0.068        -0.146  0.193  -0.203   0.589   -0.173    0.572 0.340   1.000 0.013
+     in-game speed 1.0 s after snap (WR/TE)   tau 116    0.109    0.312        -0.146  0.055  -0.146   0.255   -0.151    0.254 0.593   1.000 0.003
+     in-game speed 1.0 s after snap (WR/TE)    a0 116   -0.043    0.688        -0.146 -0.028  -0.227   0.171   -0.200    0.172 0.781   1.000 0.001
+     in-game speed 1.0 s after snap (WR/TE)  prel 116    0.023    0.850        -0.146 -0.004  -0.237   0.229   -0.180    0.251 0.972   1.000 0.000
+     in-game speed 1.0 s after snap (WR/TE)    F0 116   -0.231    0.022        -0.146 -0.039  -0.278   0.199   -0.248    0.219 0.746   1.000 0.001
+     in-game speed 1.0 s after snap (WR/TE)  Pmax 116   -0.189    0.056        -0.146 -0.011  -0.283   0.260   -0.220    0.293 0.935   1.000 0.000
+     in-game peak accel first 1.5 s (WR/TE)  vmax 116   -0.035    0.763         0.080  0.085  -0.300   0.469   -0.285    0.470 0.665   1.000 0.003
+     in-game peak accel first 1.5 s (WR/TE)   tau 116   -0.031    0.765         0.080 -0.013  -0.215   0.188   -0.218    0.159 0.899   1.000 0.000
+     in-game peak accel first 1.5 s (WR/TE)    a0 116   -0.012    0.898         0.080 -0.006  -0.202   0.189   -0.172    0.215 0.948   1.000 0.000
+     in-game peak accel first 1.5 s (WR/TE)  prel 116   -0.011    0.910         0.080  0.023  -0.204   0.250   -0.139    0.295 0.841   1.000 0.000
+     in-game peak accel first 1.5 s (WR/TE)    F0 116    0.053    0.650         0.080  0.019  -0.226   0.265   -0.171    0.279 0.876   1.000 0.000
+     in-game peak accel first 1.5 s (WR/TE)  Pmax 116    0.073    0.533         0.080  0.090  -0.207   0.388   -0.114    0.417 0.552   1.000 0.004
+             WR/TE separation over expected  vmax  99    0.064    0.577        -0.038  0.076  -0.227   0.379   -0.215    0.374 0.621   1.000 0.002
+             WR/TE separation over expected   tau  99    0.079    0.378        -0.038  0.050  -0.131   0.232   -0.128    0.226 0.586   1.000 0.002
+             WR/TE separation over expected    a0  99   -0.107    0.154        -0.038 -0.086  -0.262   0.090   -0.271    0.094 0.340   1.000 0.007
+             WR/TE separation over expected  prel  99   -0.081    0.272        -0.038 -0.085  -0.277   0.108   -0.321    0.107 0.388   1.000 0.005
+             WR/TE separation over expected    F0  99   -0.236    0.022        -0.038 -0.135  -0.361   0.090   -0.367    0.077 0.240   1.000 0.012
+             WR/TE separation over expected  Pmax  99   -0.239    0.022        -0.038 -0.166  -0.423   0.091   -0.463    0.061 0.206   1.000 0.015
+                             rusher get-off  vmax  80   -0.366    0.000         0.482  0.327  -0.117   0.771   -0.136    0.751 0.149   1.000 0.016
+                             rusher get-off   tau  80    0.034    0.761         0.482  0.066  -0.105   0.237   -0.098    0.230 0.448   1.000 0.004
+                             rusher get-off    a0  80   -0.178    0.110         0.482 -0.027  -0.205   0.151   -0.215    0.137 0.763   1.000 0.001
+                             rusher get-off  prel  80   -0.325    0.004         0.482 -0.015  -0.242   0.211   -0.261    0.202 0.894   1.000 0.000
+                             rusher get-off    F0  80    0.168    0.100         0.482 -0.035  -0.225   0.155   -0.236    0.143 0.718   1.000 0.001
+                             rusher get-off  Pmax  80   -0.003    0.983         0.482 -0.010  -0.215   0.195   -0.225    0.184 0.925   1.000 0.000
+                       rusher pressure rate  vmax  80    0.199    0.046        -0.335 -0.705  -1.328  -0.082   -1.309   -0.113 0.026   1.000 0.073
+                       rusher pressure rate   tau  80   -0.286    0.013        -0.335 -0.332  -0.543  -0.122   -0.514   -0.125 0.002   0.095 0.106
+                       rusher pressure rate    a0  80    0.380    0.001        -0.335  0.311   0.067   0.555    0.086    0.531 0.012   0.536 0.088
+                       rusher pressure rate  prel  80    0.436    0.000        -0.335  0.376   0.031   0.722    0.065    0.693 0.033   1.000 0.081
+                       rusher pressure rate    F0  80    0.207    0.128        -0.335  0.323   0.072   0.574    0.090    0.556 0.012   0.516 0.085
+                       rusher pressure rate  Pmax  80    0.307    0.039        -0.335  0.320   0.012   0.629    0.049    0.616 0.041   1.000 0.070
+               career games started (log1p)  vmax 416    0.044    0.390        -0.151 -0.104  -0.235   0.027   -0.230    0.024 0.120   1.000 0.003
+               career games started (log1p)   tau 416   -0.201    0.000        -0.151 -0.063  -0.142   0.015   -0.142    0.010 0.111   1.000 0.003
+               career games started (log1p)    a0 416    0.257    0.000        -0.151  0.069  -0.015   0.153   -0.012    0.151 0.106   1.000 0.004
+               career games started (log1p)  prel 416    0.276    0.000        -0.151  0.073  -0.021   0.167   -0.024    0.162 0.130   1.000 0.003
+               career games started (log1p)    F0 416    0.282    0.000        -0.151  0.063  -0.030   0.156   -0.030    0.150 0.183   1.000 0.003
+               career games started (log1p)  Pmax 416    0.314    0.000        -0.151  0.066  -0.033   0.165   -0.037    0.154 0.194   1.000 0.002
+                                 snap share  vmax 416    0.098    0.052        -0.184 -0.060  -0.200   0.080   -0.200    0.080 0.402   1.000 0.001
+                                 snap share   tau 416   -0.118    0.022        -0.184 -0.036  -0.118   0.046   -0.123    0.040 0.389   1.000 0.001
+                                 snap share    a0 416    0.194    0.000        -0.184  0.051  -0.042   0.143   -0.040    0.141 0.284   1.000 0.002
+                                 snap share  prel 416    0.237    0.000        -0.184  0.063  -0.041   0.168   -0.039    0.160 0.235   1.000 0.002
+                                 snap share    F0 416    0.221    0.000        -0.184  0.045  -0.058   0.147   -0.054    0.147 0.391   1.000 0.001
+                                 snap share  Pmax 416    0.270    0.000        -0.184  0.057  -0.052   0.165   -0.049    0.157 0.306   1.000 0.002
+OL pressure allowed over exp. (exploratory)  vmax  72    0.040    0.737         0.023  0.098  -0.250   0.446   -0.209    0.500 0.583   1.000 0.003
+OL pressure allowed over exp. (exploratory)   tau  72    0.196    0.142         0.023  0.177  -0.057   0.410   -0.014    0.427 0.138   0.831 0.031
+OL pressure allowed over exp. (exploratory)    a0  72   -0.154    0.267         0.023 -0.138  -0.389   0.113   -0.468    0.041 0.281   1.000 0.018
+OL pressure allowed over exp. (exploratory)  prel  72   -0.149    0.291         0.023 -0.170  -0.461   0.121   -0.554    0.034 0.253   1.000 0.022
+OL pressure allowed over exp. (exploratory)    F0  72   -0.029    0.794         0.023 -0.143  -0.402   0.116   -0.491    0.049 0.279   1.000 0.018
+OL pressure allowed over exp. (exploratory)  Pmax  72   -0.022    0.852         0.023 -0.175  -0.474   0.124   -0.525    0.054 0.251   1.000 0.022
+
+Holm family: 48 tests (a-d); exploratory OL family separate (6 tests).
+Smallest raw p:                        outcome param       b      p  p_holm
+          rusher pressure rate   tau -0.3323 0.0020  0.0953
+game top speed (mean per game)    a0  0.1488 0.0066  0.3091
+game top speed (mean per game)  prel  0.1626 0.0077  0.3546
+game top speed (mean per game)    F0  0.1498 0.0105  0.4727
+          rusher pressure rate    F0  0.3228 0.0117  0.5164

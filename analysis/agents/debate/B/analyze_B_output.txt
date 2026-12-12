@@ -1,0 +1,57 @@
+reps 43207 players 115
+game split-half: {'g_v05_go': (np.float64(0.98), 85), 'g_v10_go': (np.float64(0.98), 85), 'g_v10': (np.float64(0.98), 85), 'g_v15': (np.float64(0.98), 85), 'acc15': (np.float64(0.99), 85), 'disp15': (np.float64(0.99), 85)}
+pass-rush reps (all players) 44002 base rates pressure 0.079 quick 0.029 sack 0.0102
+drill PASS_RUSH_DRILL: reps 225, players 118, test-retest r 0.17 (n 106), r with 40-tau 0.09 (n 93), median t_peak 2.9s
+drill RUN_AND_CLUB_DRILL: reps 112, players 111, test-retest r nan (n 1), r with 40-tau -0.02 (n 86), median t_peak 1.4s
+drill RUN_THE_HOOP_DRILL: reps 119, players 109, test-retest r 0.01 (n 10), r with 40-tau 0.08 (n 85), median t_peak 2.3s
+
+=== 1. tau -> in-game launch mechanism (controls forty, weight, grp) ===
+  getoff                                 ~ tau                   b=+0.066 [-0.104,+0.235] p=0.4485 n=80
+  g_v05_go                               ~ tau                   b=-0.010 [-0.198,+0.178] p=0.9170 n=80
+  g_v10_go                               ~ tau                   b=-0.033 [-0.233,+0.167] p=0.7467 n=80
+  g_v10                                  ~ tau                   b=-0.032 [-0.203,+0.138] p=0.7109 n=80
+  g_v15                                  ~ tau                   b=-0.019 [-0.218,+0.181] p=0.8555 n=80
+  acc15                                  ~ tau                   b=+0.016 [-0.164,+0.195] p=0.8653 n=80
+  disp15                                 ~ tau                   b=-0.069 [-0.227,+0.088] p=0.3875 n=80
+  g_tau                                  ~ tau                   b=-0.105 [-0.380,+0.169] p=0.4517 n=80
+  g_vmax                                 ~ tau                   b=-0.023 [-0.217,+0.172] p=0.8184 n=80
+  g_v10_go (vmax)                        ~ vmax                  b=-0.159 [-0.678,+0.360] p=0.5490 n=80
+  g_v15 (vmax)                           ~ vmax                  b=-0.156 [-0.673,+0.362] p=0.5552 n=80
+  g_tau (vmax)                           ~ vmax                  b=-0.362 [-0.868,+0.143] p=0.1603 n=80
+
+=== 2. tau -> over-expected outcomes ===
+  pressure                               ~ tau                   b=-0.330 [-0.539,-0.121] p=0.0020 n=80
+  pressure                               ~ tau       + pick      b=-0.308 [-0.523,-0.092] p=0.0051 n=80
+  pressure                               ~ tau       + getoff    b=-0.308 [-0.527,-0.089] p=0.0059 n=80
+  pressure_oe                            ~ tau                   b=-0.156 [-0.436,+0.123] p=0.2729 n=80
+  pressure_oe                            ~ tau       + pick      b=-0.146 [-0.435,+0.143] p=0.3218 n=80
+  pressure_oe                            ~ tau       + getoff    b=-0.140 [-0.431,+0.151] p=0.3450 n=80
+  quick_oe                               ~ tau                   b=-0.113 [-0.359,+0.133] p=0.3667 n=80
+  quick_oe                               ~ tau       + pick      b=-0.092 [-0.342,+0.159] p=0.4727 n=80
+  quick_oe                               ~ tau       + getoff    b=-0.107 [-0.359,+0.145] p=0.4058 n=80
+  sack_oe                                ~ tau                   b=-0.222 [-0.489,+0.044] p=0.1023 n=80
+  sack_oe                                ~ tau       + pick      b=-0.198 [-0.468,+0.072] p=0.1498 n=80
+  sack_oe                                ~ tau       + getoff    b=-0.220 [-0.491,+0.051] p=0.1123 n=80
+
+=== 3. robustness pressure_oe ===
+  pressure_oe EDGE                       ~ tau                   b=-0.277 [-0.851,+0.296] p=0.3434 n=43
+  pressure_oe DL                         ~ tau                   b=-0.048 [-0.378,+0.282] p=0.7740 n=37
+  pressure_oe rushes>=150                ~ tau                   b=+0.013 [-0.273,+0.298] p=0.9307 n=59
+  pressure_oe class 2023                 ~ tau                   b=+0.186 [-0.147,+0.518] p=0.2731 n=30
+  pressure_oe class 2024                 ~ tau                   b=-0.204 [-0.643,+0.235] p=0.3628 n=28
+  pressure_oe class 2025                 ~ tau                   b=-0.048 [-0.865,+0.770] p=0.9088 n=22
+  pressure_oe picks 1-100                ~ tau                   b=-0.020 [-0.417,+0.377] p=0.9217 n=26
+  pressure_oe picks 101+                 ~ tau                   b=-0.220 [-0.586,+0.147] p=0.2398 n=54
+    C(grp)+forty_z+combine_weight_z+tau_z {'forty_z': (np.float64(-0.203), np.float64(0.1332)), 'combine_weight_z': (np.float64(0.038), np.float64(0.8412)), 'tau_z': (np.float64(-0.156), np.float64(0.2729))} n 80
+    C(grp)+forty_z+combine_weight_z+g_v10_go_z {'forty_z': (np.float64(-0.062), np.float64(0.6361)), 'combine_weight_z': (np.float64(0.183), np.float64(0.297)), 'g_v10_go_z': (np.float64(0.426), np.float64(0.0003))} n 80
+    C(grp)+forty_z+combine_weight_z+tau_z+g_v10_go_z+getoff_z {'forty_z': (np.float64(-0.063), np.float64(0.6596)), 'combine_weight_z': (np.float64(0.271), np.float64(0.1235)), 'tau_z': (np.float64(-0.131), np.float64(0.3639)), 'g_v10_go_z': (np.float64(0.391), np.float64(0.0005)), 'getoff_z': (np.float64(-0.189), np.float64(0.1718))} n 80
+
+LODO pressure_oe (SSE base vs +tau):
+  2023: n_test 30, SSE reduction +3.0%
+  2024: n_test 28, SSE reduction +1.6%
+  2025: n_test 22, SSE reduction +3.9%
+
+=== 4. drill tau (players without a tracked 40 can be scored?) ===
+  rushers 50+ reps: 103 with 40-tau 80 with drill tau 103 drill only 23
+  pressure_oe (drill tau)                ~ drill_tau             b=-0.202 [-0.451,+0.047] p=0.1123 n=81
+  drill tau no forty control: b=-0.181 p=0.1172 n=103

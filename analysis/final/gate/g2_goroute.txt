@@ -1,0 +1,39 @@
+WR player-plays in cache by season_type: {'REG': 36386, 'PRE': 6210, 'POST': 1869}
+frozen g_top == REG rebuild: max |diff| 0.00e+00 (n 76); vs all-games rebuild max |diff| 0.592
+
+Per-attempt field geometry and speed-channel checks, median by drill x year:
+                              x0    y0     x1    y1   xmin   xmax  ymin  ymax  s3max  v3max  ratio_med  dis_ratio
+drill                year                                                                                        
+COMEBACK_ROUTE_RIGHT 2023  24.63  9.33  40.13  0.37  24.63  42.90  0.37  9.40   8.19   8.34       1.00       0.47
+                     2024  24.87  8.60  40.33  0.13  24.87  42.77  0.13  8.73   8.11   8.22       1.00       0.46
+                     2025  24.56  6.68  50.13  1.33  24.56  50.16  1.28  7.12   7.92   8.06       1.00       0.45
+FORTY_YARD_DASH      2023  10.75 -0.63  51.07 -0.70  10.73  51.07 -0.93 -0.57  10.67  10.67       0.99       0.93
+                     2024  10.97 -0.50  51.13 -0.80  10.97  51.13 -0.97 -0.43  10.50  10.56       0.99       0.93
+                     2025  10.33 -0.67  50.97 -0.73  10.33  50.97 -0.97 -0.59  10.56  10.58       0.99       0.93
+GO_ROUTE_RIGHT       2023  24.53  9.20  80.50  3.57  24.53  80.50  3.50  9.33  10.29  10.34       1.00       0.86
+                     2024  24.80  9.83  80.20  4.23  24.80  80.20  4.23  9.93  10.08  10.11       1.00       0.89
+                     2025  24.50  9.30  80.85  4.18  24.50  80.85  4.18  9.35  10.12  10.14       1.00       0.85
+(ratio_med = displacement speed / s on moving frames; dis_ratio = dis*10 / s)
+
+Go-Route Speed (s channel, best rep) by draft year (all WRs with a go rep):
+            count   mean   std   min    25%    50%    75%    max
+draft_year                                                      
+2023         34.0  10.22  0.32  9.25  10.05  10.31  10.40  10.97
+2024         29.0  10.11  0.26  9.51   9.97  10.08  10.31  10.81
+2025         34.0  10.12  0.31  9.51   9.94  10.12  10.38  10.83
+Kruskal-Wallis across years p = 0.151; ANOVA p = 0.277
+r(go from s, go from x/y displacement) = 0.993 (n 97)
+Forty and g_top by draft year in the primary sample:
+                go  forty  g_top  combine_weight
+draft_year                                      
+2023        10.271  4.489  8.891         195.167
+2024        10.126  4.446  8.909         196.000
+2025        10.280  4.438  8.973         189.600
+
+Go-route primary z(g_top) ~ z(go) + z(forty) + z(weight) [REG g_top], HC3:
+  Frozen primary (reproduction)                           n=63 beta=+0.338 [+0.089,+0.586] p(HC3)=0.0086 p(OLS)=0.0109 perm p=0.0067 partial r=+0.324
+  + draft-year fixed effects                              n=63 beta=+0.363 [+0.075,+0.650] p(HC3)=0.0144 p(OLS)=0.0120 perm p=0.0094 partial r=+0.325
+  go speed from x/y displacement                          n=63 beta=+0.332 [+0.089,+0.576] p(HC3)=0.0084 p(OLS)=0.0117 perm p=0.0069 partial r=+0.321
+  go speed from x/y displacement + draft-year FE          n=63 beta=+0.349 [+0.071,+0.628] p(HC3)=0.0147 p(OLS)=0.0137 perm p=0.0085 partial r=+0.319
+  Excluding 2025 class (different grid)                   n=48 beta=+0.252 [-0.032,+0.537] p(HC3)=0.0811 p(OLS)=0.1128 perm p=0.0674 partial r=+0.237
+  go speed z-scored within draft year                     n=63 beta=+0.349 [+0.092,+0.605] p(HC3)=0.0085 p(OLS)=0.0099 perm p=0.0077 partial r=+0.328

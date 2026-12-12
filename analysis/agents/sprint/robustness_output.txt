@@ -1,0 +1,46 @@
+﻿.venv\Scripts\python.exe : 
+C:\Users\SridharS\Downloads\Sridhar_Project\NFL_BDB_2027\analysis\agents\sprint\robustness.py:37: 
+SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+At line:1 char:363
++ ... L_BDB_2027; .venv\Scripts\python.exe analysis\agents\sprint\robustnes ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Sridha...ely determined.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m = smf.ols(f, dd).fit(cov_type='HC3')
+Correlation of parameter residuals after forty+weight+grp (n=416):
+      vmax   tau    a0  prel    F0  Pmax
+vmax  1.00  0.82 -0.72 -0.61 -0.71 -0.59
+tau   0.82  1.00 -0.96 -0.92 -0.95 -0.90
+a0   -0.72 -0.96  1.00  0.98  0.99  0.97
+prel -0.61 -0.92  0.98  1.00  0.96  0.98
+F0   -0.71 -0.95  0.99  0.96  1.00  0.98
+Pmax -0.59 -0.90  0.97  0.98  0.98  1.00
+share of variance left after forty+weight+grp: {'vmax': np.float64(0.33), 'tau': np.float64(0.99), 'a0': np.float64(0.95), 'prel': np.float64(0.72), 'F0': np.float64(0.79), 'Pmax': np.float64(0.66)}
+
+Shape (log a0 | log vmax, grp) attempt test-retest r=0.558, Spearman-Brown=0.716, n=362
+
+=== A. game top speed ~ a0 | forty, weight, grp ===
+main           b=+0.147 [+0.041,+0.253] p=0.0066 n=287
++ plays/game   b=+0.036 [-0.041,+0.113] p=0.3581 n=287
++ log pick     b=+0.100 [-0.006,+0.206] p=0.0645 n=287
+tau instead    b=-0.128 [-0.241,-0.016] p=0.0254 n=287
+rookie season  b=+0.125 [+0.009,+0.242] p=0.0345 n=252
+p90 play top   b=+0.082 [-0.031,+0.195] p=0.1571 n=287
+  DB    b=+0.236 [-0.038,+0.509] p=0.0916 n=62
+  DL    b=+0.282 [-0.196,+0.761] p=0.2476 n=32
+  EDGE  b=+0.418 [+0.152,+0.685] p=0.0021 n=40
+  OL    b=+0.162 [-0.021,+0.344] p=0.0828 n=59
+  WR    b=+0.073 [-0.110,+0.257] p=0.4349 n=68
+  Spearman partial r = 0.112 (p=0.0574)
+
+=== B. rusher pressure ~ tau | forty, weight, grp ===
+main           b=-0.330 [-0.539,-0.121] p=0.0020 n=80
++ log pick     b=-0.308 [-0.523,-0.092] p=0.0051 n=80
++ getoff       b=-0.308 [-0.528,-0.088] p=0.0061 n=80
+rushes>=150    b=-0.270 [-0.527,-0.013] p=0.0395 n=59
+WLS by rushes b=-0.259 p=0.0615
+  DL    b=-0.258 [-0.536,+0.020] p=0.0691 n=37
+  EDGE  b=-0.358 [-0.739,+0.023] p=0.0656 n=43
+  Spearman partial r = -0.307 (p=0.0056)
+drop Cook>4/n  b=-0.356 [-0.541,-0.171] p=0.0002 n=75 (dropped 5)

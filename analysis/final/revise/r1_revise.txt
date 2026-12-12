@@ -1,0 +1,40 @@
+0. g_top rebuilt from cache on REG: max |diff| vs frozen = 0.00e+00 (n 76)
+
+1. FOOTBALL UNITS (n 63 WRs)
+  SD of Go-Route Speed 0.29 yd/s (0.59 mph); SD of game top speed 0.50 yd/s
+  raw slope 0.584 yd/s game per yd/s go; 1 SD of go route (forty and weight held fixed) -> +0.17 yd/s = +0.34 mph of mean per-game max speed
+
+2. EQUAL-FORTY PAIRS (|forty difference| <= 0.02 s), all 63 WRs
+  pairs: 334
+  go gap >= 0.0 yd/s: 334 pairs (100% of equal-forty pairs); faster go-route runner has the higher game top speed in 65% (permutation null mean 50%, one-sided p 0.0018)
+  go gap >= 0.5 yd/s: 55 pairs (16% of equal-forty pairs); faster go-route runner has the higher game top speed in 80% (permutation null mean 50%, one-sided p 0.0014)
+  go gap >= 1.0 yd/s: 0 pairs (0% of equal-forty pairs); faster go-route runner has the higher game top speed in nan% (permutation null mean 49%, one-sided p 0.0002)
+
+3. CASE PAIR (outcome-blind rule)
+  rule: Among the 63 model WRs: forties within 0.02 s, weights within 10 lb, same draft class, each with >= 15 regular-season games; take the pair with the largest Go-Route Speed gap.
+  Brian Thomas (2024): forty 4.33, weight 209, go 10.81, g_top 9.53 over 31 games; forty+weight expects 9.12, model with go expects 9.38
+  Adonai Mitchell (2024): forty 4.34, weight 205, go 9.99, g_top 9.23 over 33 games; forty+weight expects 9.12, model with go expects 8.89
+  go gap 0.82 yd/s -> model-predicted g_top gap +0.49; observed +0.30 yd/s
+  previous pair Palmer vs Mitchell: g_top gap +0.25 vs model-predicted +0.61 yd/s (raw-slope-only prediction +0.58)
+
+4. ROLE CONTROLS (REG routes in player_play)
+  slot share median 0.32 (IQR 0.22-0.48); deep (GO/POST/CORNER) share median 0.40; aDOT median 11.7 yd
+  corr(go, slot share) -0.17; corr(go, deep share) +0.20; corr(go, aDOT) +0.14
+  Frozen primary (reproduction)            n 63  beta +0.338 [+0.089, +0.586]  p(HC3) 0.0086  perm p 0.0064
+  + slot share                             n 63  beta +0.367 [+0.114, +0.621]  p(HC3) 0.0053  perm p 0.0035
+  + deep-route share (GO/POST/CORNER)      n 63  beta +0.313 [+0.026, +0.601]  p(HC3) 0.0331  perm p 0.0256
+  + aDOT (>= 10 targets)                   n 54  beta +0.259 [+0.025, +0.494]  p(HC3) 0.0310  perm p 0.0265
+  + slot share + deep share + aDOT         n 54  beta +0.328 [+0.111, +0.546]  p(HC3) 0.0039  perm p 0.0020
+  Outcome: per-game max on outside routes only n 53  beta +0.254 [-0.027, +0.535]  p(HC3) 0.0753  perm p 0.0669
+  Outcome: per-game max on slot routes only n 39  beta +0.099 [-0.214, +0.412]  p(HC3) 0.5232  perm p 0.4943
+
+5. ADDED-VARIABLE RESIDUALS (forty + weight partialled)
+  all 63: median games 20, median routes per game 16.3
+            display_name  draft_year  draft_overall_pick  n_games  routes_pg  g_top    rx    ry
+nfl_id                                                                                         
+56015     Justin Shorter        2023               150.0      6.0       1.83   7.30  0.11 -1.35
+56084      Antoine Green        2023               219.0      8.0       6.00   7.61 -0.26 -1.27
+58307         Tai Felton        2025               102.0      5.0       4.00   7.98  0.04 -1.14
+58408   LaJohntay Wester        2025               203.0     11.0       2.45   8.00 -0.45 -1.00
+57263      Anthony Gould        2024               142.0      7.0       5.00   8.20 -0.33 -0.91
+  primary without these 5 WRs: n 58  beta +0.292 [+0.052, +0.532]  p(HC3) 0.0182  perm p 0.0150

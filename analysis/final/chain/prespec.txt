@@ -1,0 +1,21 @@
+MOVEMENT CHAIN - pre-specification (written 2026-12-12 before any chain model was run)
+
+Chains (Combine X -> in-game trait M), sign: higher = faster for every X and M
+ RUSH (EDGE+DL), DB (CB+S), OL (T/G/C), WRTE (WR+TE):
+   X in {-forty, -ten_yd_split, tracked-40 peak speed (mean of attempts)}  ->  M = in-game launch v10
+   (mean smoothed speed 1.0 s after snap on role reps: routes / pass rushes / coverage snaps / pass-pro snaps; >=50 reps)
+ WR:   go-route peak speed (wr_players.go)        -> M = route top speed (mean over games of max top speed on routes)
+ WR:   gauntlet speed (s3_GAUNTLET_DRILL)          -> M = route speed (median per-route top speed)
+ DB:   backpedal-45 backpedal speed (c45_bp_speed) -> M = in-game backpedal speed (b_speed_adj)
+ RUSH: pass-rush drill start (DL:PASS_RUSH_DRILL v05, mean of attempts) -> M = in-game get-off (-player_get_off mean)
+Production Y (per-opportunity / over expected; minimum opportunities):
+ WRTE/WR: soe (separation over expected, routes>=50), YPRR, targets per route (REG, routes>=50)
+ RUSH: pressure over expected per rush (rushes>=50)
+ DB: tackles+assists per defensive snap over expected (residual on lined-up position x pass/run), snaps>=100
+     (nearest-defender completion allowed NOT derivable: tracking covers rookies only, targets mostly untracked)
+ OL: pressure allowed over expected (pa_oe, pass_pro>=100)
+ ALL: career games started per season, snap share (unit snaps / seasons*17*63); both controlling log draft pick (UDFA=262)
+Models: variables z-scored in sample; controls C(position) + weight (+ log pick for career outcomes); OLS HC3.
+ Link 1 = a: M ~ X + ctrl.  Link 2 (Holm family, all M x Y pairs) = M -> Y | ctrl on all players with M,Y.
+ Mediation: a*b with b from Y ~ M + X + ctrl; 2000-player bootstrap percentile CI; total c: Y ~ X + ctrl.
+ Chain complete = link 1 95% CI excludes 0 AND link 2 95% CI excludes 0 (Holm-adjusted p also reported).

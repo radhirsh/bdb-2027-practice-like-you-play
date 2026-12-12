@@ -1,0 +1,422 @@
+{
+ "rule": "Among the 63 model WRs: forties within 0.02 s, weights within 10 lb, same draft class, each with >= 15 regular-season games; take the pair with the largest Go-Route Speed gap.",
+ "players": [
+  {
+   "nfl_id": 57144,
+   "name": "Brian Thomas",
+   "draft_year": 2024,
+   "forty": 4.33,
+   "weight": 209.0,
+   "go": 10.81,
+   "g_top": 9.526774191087291,
+   "n_games": 31,
+   "expected_forty_weight": 9.123768807306815,
+   "expected_with_go": 9.379646554173114,
+   "go_event_id": "20240302100800_1709424200106_000",
+   "per_game_max": [
+    {
+     "game_id": 2024090805,
+     "season": 2024,
+     "week": 1,
+     "gmax": 9.17
+    },
+    {
+     "game_id": 2024091505,
+     "season": 2024,
+     "week": 2,
+     "gmax": 10.453
+    },
+    {
+     "game_id": 2024092300,
+     "season": 2024,
+     "week": 3,
+     "gmax": 9.573
+    },
+    {
+     "game_id": 2024092904,
+     "season": 2024,
+     "week": 4,
+     "gmax": 9.803
+    },
+    {
+     "game_id": 2024100604,
+     "season": 2024,
+     "week": 5,
+     "gmax": 10.823
+    },
+    {
+     "game_id": 2024101300,
+     "season": 2024,
+     "week": 6,
+     "gmax": 9.593
+    },
+    {
+     "game_id": 2024102000,
+     "season": 2024,
+     "week": 7,
+     "gmax": 10.287
+    },
+    {
+     "game_id": 2024102703,
+     "season": 2024,
+     "week": 8,
+     "gmax": 9.017
+    },
+    {
+     "game_id": 2024110312,
+     "season": 2024,
+     "week": 9,
+     "gmax": 9.453
+    },
+    {
+     "game_id": 2024111003,
+     "season": 2024,
+     "week": 10,
+     "gmax": 9.177
+    },
+    {
+     "game_id": 2024111701,
+     "season": 2024,
+     "week": 11,
+     "gmax": 8.95
+    },
+    {
+     "game_id": 2024120102,
+     "season": 2024,
+     "week": 13,
+     "gmax": 10.537
+    },
+    {
+     "game_id": 2024120806,
+     "season": 2024,
+     "week": 14,
+     "gmax": 9.287
+    },
+    {
+     "game_id": 2024121503,
+     "season": 2024,
+     "week": 15,
+     "gmax": 9.843
+    },
+    {
+     "game_id": 2024122211,
+     "season": 2024,
+     "week": 16,
+     "gmax": 8.897
+    },
+    {
+     "game_id": 2024122906,
+     "season": 2024,
+     "week": 17,
+     "gmax": 9.447
+    },
+    {
+     "game_id": 2025010507,
+     "season": 2024,
+     "week": 18,
+     "gmax": 10.323
+    },
+    {
+     "game_id": 2025090703,
+     "season": 2025,
+     "week": 1,
+     "gmax": 8.687
+    },
+    {
+     "game_id": 2025091401,
+     "season": 2025,
+     "week": 2,
+     "gmax": 8.633
+    },
+    {
+     "game_id": 2025092102,
+     "season": 2025,
+     "week": 3,
+     "gmax": 10.793
+    },
+    {
+     "game_id": 2025092809,
+     "season": 2025,
+     "week": 4,
+     "gmax": 9.353
+    },
+    {
+     "game_id": 2025100600,
+     "season": 2025,
+     "week": 5,
+     "gmax": 9.057
+    },
+    {
+     "game_id": 2025101204,
+     "season": 2025,
+     "week": 6,
+     "gmax": 8.703
+    },
+    {
+     "game_id": 2025101900,
+     "season": 2025,
+     "week": 7,
+     "gmax": 9.42
+    },
+    {
+     "game_id": 2025110209,
+     "season": 2025,
+     "week": 9,
+     "gmax": 9.587
+    },
+    {
+     "game_id": 2025113006,
+     "season": 2025,
+     "week": 13,
+     "gmax": 9.457
+    },
+    {
+     "game_id": 2025120704,
+     "season": 2025,
+     "week": 14,
+     "gmax": 8.97
+    },
+    {
+     "game_id": 2025121403,
+     "season": 2025,
+     "week": 15,
+     "gmax": 9.77
+    },
+    {
+     "game_id": 2025122110,
+     "season": 2025,
+     "week": 16,
+     "gmax": 9.183
+    },
+    {
+     "game_id": 2025122806,
+     "season": 2025,
+     "week": 17,
+     "gmax": 9.503
+    },
+    {
+     "game_id": 2026010406,
+     "season": 2025,
+     "week": 18,
+     "gmax": 9.58
+    }
+   ]
+  },
+  {
+   "nfl_id": 57173,
+   "name": "Adonai Mitchell",
+   "draft_year": 2024,
+   "forty": 4.34,
+   "weight": 205.0,
+   "go": 9.985555555333333,
+   "g_top": 9.230101002587212,
+   "n_games": 33,
+   "expected_forty_weight": 9.11583407062473,
+   "expected_with_go": 8.894368604459647,
+   "go_event_id": "20240302100700_1709415671089_000",
+   "per_game_max": [
+    {
+     "game_id": 2024090804,
+     "season": 2024,
+     "week": 1,
+     "gmax": 10.153
+    },
+    {
+     "game_id": 2024091504,
+     "season": 2024,
+     "week": 2,
+     "gmax": 9.473
+    },
+    {
+     "game_id": 2024092201,
+     "season": 2024,
+     "week": 3,
+     "gmax": 9.53
+    },
+    {
+     "game_id": 2024092905,
+     "season": 2024,
+     "week": 4,
+     "gmax": 9.13
+    },
+    {
+     "game_id": 2024100604,
+     "season": 2024,
+     "week": 5,
+     "gmax": 8.79
+    },
+    {
+     "game_id": 2024101306,
+     "season": 2024,
+     "week": 6,
+     "gmax": 8.273
+    },
+    {
+     "game_id": 2024102005,
+     "season": 2024,
+     "week": 7,
+     "gmax": 9.02
+    },
+    {
+     "game_id": 2024102702,
+     "season": 2024,
+     "week": 8,
+     "gmax": 10.227
+    },
+    {
+     "game_id": 2024110306,
+     "season": 2024,
+     "week": 9,
+     "gmax": 8.873
+    },
+    {
+     "game_id": 2024111002,
+     "season": 2024,
+     "week": 10,
+     "gmax": 8.85
+    },
+    {
+     "game_id": 2024111711,
+     "season": 2024,
+     "week": 11,
+     "gmax": 9.587
+    },
+    {
+     "game_id": 2024112403,
+     "season": 2024,
+     "week": 12,
+     "gmax": 8.193
+    },
+    {
+     "game_id": 2024120104,
+     "season": 2024,
+     "week": 13,
+     "gmax": 9.017
+    },
+    {
+     "game_id": 2024121508,
+     "season": 2024,
+     "week": 15,
+     "gmax": 9.573
+    },
+    {
+     "game_id": 2024122206,
+     "season": 2024,
+     "week": 16,
+     "gmax": 9.787
+    },
+    {
+     "game_id": 2024122903,
+     "season": 2024,
+     "week": 17,
+     "gmax": 10.207
+    },
+    {
+     "game_id": 2025010507,
+     "season": 2024,
+     "week": 18,
+     "gmax": 9.0
+    },
+    {
+     "game_id": 2025090702,
+     "season": 2025,
+     "week": 1,
+     "gmax": 8.903
+    },
+    {
+     "game_id": 2025091410,
+     "season": 2025,
+     "week": 2,
+     "gmax": 10.117
+    },
+    {
+     "game_id": 2025092107,
+     "season": 2025,
+     "week": 3,
+     "gmax": 8.77
+    },
+    {
+     "game_id": 2025092808,
+     "season": 2025,
+     "week": 4,
+     "gmax": 9.913
+    },
+    {
+     "game_id": 2025100503,
+     "season": 2025,
+     "week": 5,
+     "gmax": 8.217
+    },
+    {
+     "game_id": 2025101908,
+     "season": 2025,
+     "week": 7,
+     "gmax": 8.043
+    },
+    {
+     "game_id": 2025102609,
+     "season": 2025,
+     "week": 8,
+     "gmax": 9.47
+    },
+    {
+     "game_id": 2025110206,
+     "season": 2025,
+     "week": 9,
+     "gmax": 7.46
+    },
+    {
+     "game_id": 2025111300,
+     "season": 2025,
+     "week": 11,
+     "gmax": 10.033
+    },
+    {
+     "game_id": 2025112300,
+     "season": 2025,
+     "week": 12,
+     "gmax": 9.473
+    },
+    {
+     "game_id": 2025113004,
+     "season": 2025,
+     "week": 13,
+     "gmax": 10.237
+    },
+    {
+     "game_id": 2025120706,
+     "season": 2025,
+     "week": 14,
+     "gmax": 9.83
+    },
+    {
+     "game_id": 2025121403,
+     "season": 2025,
+     "week": 15,
+     "gmax": 9.477
+    },
+    {
+     "game_id": 2025122106,
+     "season": 2025,
+     "week": 16,
+     "gmax": 9.337
+    },
+    {
+     "game_id": 2025122808,
+     "season": 2025,
+     "week": 17,
+     "gmax": 9.523
+    },
+    {
+     "game_id": 2026010401,
+     "season": 2025,
+     "week": 18,
+     "gmax": 8.107
+    }
+   ]
+  }
+ ],
+ "go_gap": 0.8244444446666677,
+ "g_top_gap": 0.29667318850007973,
+ "g_top_gap_predicted": 0.48527794971346483
+}

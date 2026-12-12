@@ -1,0 +1,88 @@
+1. CASE PAIRS: the outcome-blind rule, top 3 pairs (forty within 0.02 s, weight within 10 lb, same class, >= 15 games)
+  pairs meeting the rule: 21; faster go-route runner plays faster in 9 of 21
+  #1 Brian Thomas Jr. vs Adonai Mitchell (2024; picks 23 vs 52): go gap 0.82, predicted game gap +0.49, observed +0.30 yd/s
+  #2 Ricky Pearsall vs Ladd McConkey (2024; picks 31 vs 34): go gap 0.58, predicted game gap +0.31, observed -0.34 yd/s
+  #3 Troy Franklin vs Ladd McConkey (2024; picks 102 vs 34): go gap 0.51, predicted game gap +0.29, observed +0.26 yd/s
+  top 3: observed gap positive in 2 of 3; mean predicted +0.36, mean observed +0.07
+  equal-forty pairs, class-centred go + game speed: go gap >= 0.0: 334 pairs, faster go-route runner plays faster in 64% (shuffle null, one-sided p 0.0048)
+  equal-forty pairs, class-centred go + game speed: go gap >= 0.5: 40 pairs, faster go-route runner plays faster in 85% (shuffle null, one-sided p 0.0002)
+  equal-forty pairs, raw, same-class pairs only: go gap >= 0.0: 105 pairs, faster go-route runner plays faster in 59% (shuffle null, one-sided p 0.0930)
+  equal-forty pairs, raw, same-class pairs only: go gap >= 0.5: 12 pairs, faster go-route runner plays faster in 75% (shuffle null, one-sided p 0.0416)
+  added-variable residual Brian Thomas Jr.: game +0.40, go +0.44 yd/s; pick 23
+  added-variable residual Adonai Mitchell: game +0.11, go -0.38 yd/s; pick 52
+
+2. FOOTBALL UNITS: what 0.17 yd/s means on a vertical stem
+  QB dropback duration (snap to throw) on regular-season plays where a Combine-tracked WR ran a GO route: median 2.71 s (n 4,150); on plays where that GO route was targeted: median 2.65 s (n 532)
+  1 SD of Go-Route Speed: +0.17 yd/s of per-game max speed; held for 1 s = 0.17 yd; for the median 2.6 s snap-to-throw on targeted GO routes = 0.44 yd (illustrative upper bound: max speed is not held for the whole stem)
+  a 0.5 yd/s Go-Route Speed gap: +0.29 yd/s of per-game max speed; held for 1 s = 0.29 yd; for the median 2.6 s snap-to-throw on targeted GO routes = 0.77 yd (illustrative upper bound: max speed is not held for the whole stem)
+
+3. ATTENUATION: what one noisy go rep implies
+  parallel-forms reliability 0.28; if true, the observed beta is attenuated by sqrt(rel) = 0.53 (disattenuated beta would be ~0.63; NOT a claim, illustration only); averaging 2 reps gives reliability 0.44, 4 reps 0.61
+
+4. PSOE WITH DRAFT-CLASS FIXED EFFECTS (class-centred expectation)
+  class effects on route top speed at fixed forty + weight (vs 2023): 2024 -0.17 yd/s (p 0.04), 2025 -0.07 yd/s (p 0.40)
+  raw route top speed by class (mean, WRs with >= 5 games): {2023: 9.25, 2024: 9.1, 2025: 9.28}
+  tau: 0.20 (no FE) -> 0.19 yd/s (FE); Spearman(old, FE) over 45 ranked WRs = 0.94
+  class mix, old top 10: {2023: 5, 2024: 2, 2025: 3}; old bottom 5: {2024: 4, 2025: 1}
+  class mix, FE top 10: {2023: 4, 2024: 3, 2025: 3}; FE bottom 5: {2023: 1, 2024: 2, 2025: 2}
+  mean shrunk PSOE by class, old: {2023: 0.07, 2024: -0.07, 2025: -0.0}; FE: {2023: 0.01, 2024: -0.0, 2025: -0.01}
+  r(Go-Route Speed, FE PSOE) = +0.23 (n 60); old r +0.32
+  FE leaderboard top 10 / bottom 5:
+     1 (old  2) Isaac TeSlaa             2025 PSOE +0.26 [+0.12, +0.41] go 10.41 games 11
+     2 (old  8) Troy Franklin            2024 PSOE +0.25 [+0.15, +0.35] go 10.34 games 30
+     3 (old  7) Brian Thomas Jr.         2024 PSOE +0.24 [+0.14, +0.33] go 10.81 games 31
+     4 (old  3) Jalen Brooks             2023 PSOE +0.23 [+0.10, +0.37] go 9.66 games 13
+     5 (old  1) Tre Tucker               2023 PSOE +0.23 [+0.14, +0.31] go 10.63 games 44
+     6 (old  6) Arian Smith              2025 PSOE +0.19 [+0.03, +0.35] go 10.30 games 8
+     7 (old 11) Ja'Lynn Polk             2024 PSOE +0.19 [+0.04, +0.34] go 9.98 games 10
+     8 (old  4) Michael Wilson           2023 PSOE +0.17 [+0.09, +0.26] go 10.29 games 46
+     9 (old  9) Pat Bryant               2025 PSOE +0.16 [+0.02, +0.30] go 10.08 games 12
+    10 (old  5) Marvin Mims Jr.          2023 PSOE +0.15 [+0.06, +0.24] go 10.50 games 38
+    41 (old 39) Jaylin Lane              2025 PSOE -0.21 [-0.36, -0.07] go 10.25 games 10
+    42 (old 37) Demario Douglas          2023 PSOE -0.22 [-0.31, -0.13] go 10.41 games 41
+    43 (old 43) Malik Washington         2024 PSOE -0.29 [-0.40, -0.19] go 10.08 games 28
+    44 (old 45) Jamari Thrash            2024 PSOE -0.35 [-0.50, -0.21] go 9.85 games 12
+    45 (old 44) Elic Ayomanor            2025 PSOE -0.39 [-0.52, -0.26] go 10.10 games 16
+  Ricky Pearsall: old rank 42, FE rank 37 of 45; FE PSOE -0.17 [-0.28, -0.05]
+  Brian Thomas Jr.: old rank 7, FE rank 3 of 45; FE PSOE +0.24 [+0.14, +0.33]
+  Adonai Mitchell: old rank 16, FE rank 11 of 45; FE PSOE +0.14 [+0.02, +0.27]
+
+5. CHAIN WITH THE FROZEN CONTROLS (forty + weight) AND A PRE-PERIOD OPPORTUNITY CONTROL (draft slot)
+  (a) with the frozen outcome g_top as the game-speed link, frozen sample (n 63) and its WRs with >= 50 routes:
+    Link 1  Go-Route Speed → g_top (frozen)      beta +0.338 [+0.089, +0.586] p 0.0086 n 63
+    Link 2  g_top → yards/route                  beta +0.225 [+0.001, +0.449] p 0.0492 n 56
+            ... + draft slot                     beta +0.129 [-0.100, +0.357] p 0.2641 n 56
+            ... + routes/game                    beta +0.119 [-0.209, +0.446] p 0.4696 n 56
+    Link 2  g_top → targets/route                beta +0.044 [-0.248, +0.336] p 0.7626 n 56
+            ... + draft slot                     beta -0.084 [-0.391, +0.224] p 0.5882 n 56
+            ... + routes/game                    beta -0.144 [-0.482, +0.193] p 0.3945 n 56
+    Direct  Go-Route Speed → yards/route         beta +0.117 [-0.191, +0.426] p 0.4486 n 56
+    Direct  Go-Route Speed → targets/route       beta -0.020 [-0.333, +0.293] p 0.8968 n 56
+  (b) route-based speed (the original chain variable) on the common sample:
+  common sample (go, forty, weight, >= 5 route games, >= 50 routes): n 56
+  Go-Route Speed → route top speed                 beta +0.276 [+0.029, +0.523] p 0.0293 n 56
+  Go-Route Speed → p90 route top speed             beta +0.222 [-0.029, +0.473] p 0.0821 n 56
+  Route top speed → yards/route                    beta +0.222 [-0.002, +0.446] p 0.0516 n 56
+    ... + draft slot (pre-NFL opportunity)         beta +0.125 [-0.104, +0.354] p 0.2800 n 56
+    ... + routes/game (may over-control)           beta +0.115 [-0.210, +0.440] p 0.4805 n 56
+  p90 route top speed → yards/route                beta -0.158 [-0.520, +0.203] p 0.3829 n 56
+  Go-Route Speed → yards/route                     beta +0.117 [-0.191, +0.426] p 0.4486 n 56
+  Route top speed → targets/route                  beta +0.037 [-0.257, +0.331] p 0.8025 n 56
+    ... + draft slot (pre-NFL opportunity)         beta -0.092 [-0.404, +0.219] p 0.5532 n 56
+    ... + routes/game (may over-control)           beta -0.152 [-0.490, +0.185] p 0.3695 n 56
+  p90 route top speed → targets/route              beta -0.317 [-0.656, +0.022] p 0.0659 n 56
+  Go-Route Speed → targets/route                   beta -0.020 [-0.333, +0.293] p 0.8968 n 56
+  r(route top speed, routes/game) = +0.37; r(log pick, routes/game) = -0.49
+
+6. SPECIFICITY: each game-likeness component alone (post hoc; the pre-registered score averages both)
+  pre-registered score (a + b)             all 43 drills              n 43  slope +0.061 [+0.032, +0.091]  perm p 0.0065
+  pre-registered score (a + b)             without go route + forty   n 41  slope +0.038 [+0.001, +0.075]  perm p 0.0422
+  (a) speed share of own 40 peak only      all 43 drills              n 43  slope +0.055 [+0.028, +0.081]  perm p 0.0096
+  (a) speed share of own 40 peak only      without go route + forty   n 41  slope +0.035 [-0.000, +0.070]  perm p 0.0554
+  (b) straight-line run-up only            all 43 drills              n 43  slope +0.057 [+0.026, +0.089]  perm p 0.0048
+  (b) straight-line run-up only            without go route + forty   n 41  slope +0.030 [-0.003, +0.064]  perm p 0.0616
+  r(a, b) across drills = +0.74
+
+7. ANIMATION: representative regular-season GO route for each case-pair WR
+  Brian Thomas Jr.: 201 REG GO routes, median top 8.00; chosen play 2025101204/829 top 8.00
+  Adonai Mitchell: 114 REG GO routes, median top 8.05; chosen play 2024091504/3389 top 8.06

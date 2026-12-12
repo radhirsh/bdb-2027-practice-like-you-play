@@ -1,0 +1,47 @@
+{
+  "rule": "WRs with >=30 games and >=10 GO routes; |forty diff| <= 0.02 s; maximise go-route speed gap. Representative play = regular-season GO route whose top speed is closest to the player's median GO-route top speed. Combine rep = his fastest GO_ROUTE_RIGHT attempt.",
+  "cases": [
+    {
+      "nfl_id": 56056,
+      "name": "Trey Palmer",
+      "draft_year": 2023,
+      "forty": 4.33,
+      "weight": 192.0,
+      "go_route_speed": 10.972,
+      "tracked40_peak": 11.484,
+      "g_top": 9.476,
+      "n_games": 32,
+      "n_go_routes": 122,
+      "psoe_shrunk": 0.09,
+      "combine_go_event_id": "6414e684e3d8e72dcdcb4f59-2023",
+      "game_go_play": {
+        "game_id": 2023091706,
+        "play_id": 1882,
+        "top_speed": 8.09,
+        "player_median_go_top": 8.107
+      },
+      "ghost_speed_forty_expected": 9.432
+    },
+    {
+      "nfl_id": 57173,
+      "name": "Adonai Mitchell",
+      "draft_year": 2024,
+      "forty": 4.34,
+      "weight": 205.0,
+      "go_route_speed": 9.986,
+      "tracked40_peak": 11.401,
+      "g_top": 9.23,
+      "n_games": 33,
+      "n_go_routes": 114,
+      "psoe_shrunk": 0.102,
+      "combine_go_event_id": "20240302100700_1709415671089_000",
+      "game_go_play": {
+        "game_id": 2024091504,
+        "play_id": 3389,
+        "top_speed": 8.057,
+        "player_median_go_top": 8.05
+      },
+      "ghost_speed_forty_expected": 9.317
+    }
+  ]
+}

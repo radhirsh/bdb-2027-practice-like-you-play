@@ -7,3 +7,7 @@ kaggle.json
 access_token
 __pycache__/
 *.parquet
+*.pkl
+analysis/**/*.csv
+analysis/final/revise/*before_revision*.ipynb
+analysis/final/revise/r2_cache/

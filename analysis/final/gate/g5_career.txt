@@ -1,0 +1,9 @@
+Go-Route Speed -> career offensive snaps (z), HC3:
+  snaps | forty, weight, log pick (D spec)                       n=88 beta=+0.204 [+0.023,+0.385] p(HC3)=0.0275 perm p=nan
+  snaps | forty, weight, log pick + draft-year FE                n=88 beta=+0.116 [-0.029,+0.261] p(HC3)=0.1165 perm p=0.1007
+  snaps per season | forty, weight, log pick + draft-year FE     n=88 beta=+0.119 [-0.054,+0.292] p(HC3)=0.1758 perm p=0.1522
+  drafted only, snaps | ... + FE                                 n=63 beta=+0.167 [-0.037,+0.370] p(HC3)=0.1065 perm p=nan
+  FORTY -> snaps | weight, log pick + FE (comparison)            n=96 beta=+0.030 [-0.119,+0.178] p(HC3)=0.6899 perm p=nan
+  class 2023 only                                                n=31 beta=+0.182 [-0.105,+0.470] p(HC3)=0.2027 perm p=nan
+  class 2024 only                                                n=27 beta=-0.029 [-0.492,+0.433] p(HC3)=0.8964 perm p=nan
+  class 2025 only                                                n=30 beta=+0.147 [-0.147,+0.440] p(HC3)=0.3142 perm p=nan

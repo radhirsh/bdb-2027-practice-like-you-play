@@ -1,0 +1,26 @@
+  mlefit = super().fit(
+plays with a transition and DB within 10 yd of target at throw: 663 DBs 93
+player sep_arr_oe split-half SB 0.152 n 53
+           level               outcome   n  coef_per_sd      lo      hi      p
+            play               sep_arr 663      -0.4217 -0.7397 -0.1038 0.0093
+            play               closing 663       0.4217  0.1038  0.7397 0.0093
+            play                  comp 663       0.0143 -0.1796  0.2082 0.8853
+            play expected_points_added 663      -0.0494 -0.1866  0.0877 0.4801
+    play/primary                  comp 288       0.0137 -0.0415  0.0690 0.6255
+    play/primary expected_points_added 288       0.0894 -0.0991  0.2779 0.3527
+     player(doe)            sep_arr_oe  53      -0.0431 -0.3618  0.2755 0.7908
+   player(c_v05)            sep_arr_oe  53      -0.1331 -0.4217  0.1556 0.3663
+player(sg_v05_z)            sep_arr_oe  53      -0.0988 -0.4094  0.2119 0.5332
+     player(doe)               comp_oe  53       0.1096 -0.1911  0.4102 0.4751
+   player(c_v05)               comp_oe  53      -0.1134 -0.4289  0.2021 0.4813
+player(sg_v05_z)               comp_oe  53      -0.1652 -0.4597  0.1292 0.2713
+     player(doe)                epa_oe  53       0.1789 -0.0942  0.4521 0.1992
+   player(c_v05)                epa_oe  53      -0.0469 -0.3020  0.2083 0.7189
+player(sg_v05_z)                epa_oe  53      -0.1065 -0.3382  0.1253 0.3680
+base: completion 0.745 mean sep_arr 5.87 mean closing -0.31
+           n  sep_arr  closing   comp    epa  sep_fwd
+q                                                    
+Q1 slow  166    7.068   -1.049  0.789  0.737    6.019
+Q2       166    5.644   -0.235  0.699  0.406    5.408
+Q3       165    5.225    0.165  0.727  0.433    5.389
+Q4 fast  166    5.523   -0.102  0.765  0.719    5.420

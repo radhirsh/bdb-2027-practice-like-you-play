@@ -1,0 +1,15 @@
+none           b_tau=-0.330 p=0.0020 n=80
+drop+blitz     b_tau=-0.280 p=0.0038 n=80
++team-season   b_tau=-0.137 p=0.3200 n=80
++alignment     b_tau=-0.328 p=0.0016 n=80
+all            b_tau=-0.156 p=0.2729 n=80
+  within-grp r(tau, team_rate) = -0.19  n=80
+  within-grp r(tau, blitz) = -0.15  n=80
+  within-grp r(tau, drop) = -0.13  n=80
+  within-grp r(tau, EDGE) = +0.09  n=80
+  within-grp r(tau, INTERIOR_LINE) = -0.09  n=80
+  within-grp r(tau, SLOT_CB) = +0.36  n=80
+  within-grp r(tau, CB) = -0.05  n=80
+
+leave-self-out team-season pressure rate as player-level covariate:
+  b_tau=-0.337 [-0.557,-0.117] p=0.0027; b_ts_loo=-0.030 p=0.8330 n=80

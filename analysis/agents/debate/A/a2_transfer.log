@@ -1,0 +1,36 @@
+b_v05 context R2 0.568
+b_v10 context R2 0.176
+reliability {'b_v05_doe': (np.float64(0.713), 102), 'b_v10_doe': (np.float64(0.763), 102), 'doe': (np.float64(0.757), 102)} year-to-year [(22, np.float64(0.487)), (53, np.float64(0.443))]
+Spearman c_v05 vs doe05 0.139 0.1634
+   combine  game                                           ctrl   n   beta     lo    hi     p  p_perm
+     c_v05 doe05                          safety+combine_weight 102  0.220  0.011 0.429 0.039     NaN
+     c_v05   doe                          safety+combine_weight 102  0.226  0.017 0.434 0.034     NaN
+     c_v10 doe05                          safety+combine_weight 102  0.193 -0.015 0.400 0.068     NaN
+     c_v10   doe                          safety+combine_weight 102  0.205  0.002 0.409 0.048     NaN
+   c_drive doe05                          safety+combine_weight 102  0.209  0.001 0.417 0.049     NaN
+   c_drive   doe                          safety+combine_weight 102  0.218  0.013 0.424 0.037     NaN
+   c45_v05 doe05                          safety+combine_weight 102  0.170 -0.005 0.346 0.057     NaN
+   c45_v05   doe                          safety+combine_weight 102  0.179  0.008 0.351 0.041     NaN
+   c90_v05 doe05                          safety+combine_weight 102  0.159 -0.060 0.379 0.155     NaN
+   c90_v05   doe                          safety+combine_weight 102  0.160 -0.057 0.376 0.148     NaN
+  sg_v05_z doe05                          safety+combine_weight 102  0.259  0.076 0.443 0.006     NaN
+  sg_v05_z   doe                          safety+combine_weight 102  0.267  0.088 0.445 0.003     NaN
+sg_drive_z doe05                          safety+combine_weight 102  0.249  0.071 0.427 0.006     NaN
+sg_drive_z   doe                          safety+combine_weight 102  0.259  0.088 0.430 0.003     NaN
+ sg_v05_oe doe05                          safety+combine_weight 102  0.124 -0.076 0.324 0.225     NaN
+ sg_v05_oe   doe                          safety+combine_weight 102  0.122 -0.069 0.313 0.211     NaN
+     c_v05 doe05                    safety+combine_weight+forty  87  0.254  0.042 0.466 0.019     NaN
+     c_v05 doe05              safety+combine_weight+forty+lpick  87  0.257  0.059 0.454 0.011     NaN
+     c_v05 doe05 safety+combine_weight+forty+lpick+ten_yd_split  87  0.259  0.050 0.468 0.015     NaN
+     c_v05 doe05                   safety+combine_weight [perm] 102  0.220  0.011 0.429 0.039   0.026
+     c_v05 doe05                safety+combine_weight [CB only]  56  0.316  0.016 0.616 0.039     NaN
+     c_v05 doe05                 safety+combine_weight [S only]  46  0.154 -0.150 0.459 0.320     NaN
+     c_v05 doe05             safety+combine_weight [class 2023]  33 -0.040 -0.554 0.475 0.880     NaN
+     c_v05 doe05             safety+combine_weight [class 2024]  43  0.395  0.034 0.756 0.032     NaN
+     c_v05 doe05             safety+combine_weight [class 2025]  26  0.230 -0.193 0.653 0.287     NaN
+     c_v05 doe05              safety+combine_weight [drop 2023]  69  0.295  0.033 0.558 0.028     NaN
+     c_v05 doe05              safety+combine_weight [drop 2024]  59  0.153 -0.169 0.475 0.353     NaN
+     c_v05 doe05              safety+combine_weight [drop 2025]  76  0.215 -0.034 0.464 0.091     NaN
+     c_v05 doe05               safety+combine_weight [n_bp>=60]  86  0.240  0.005 0.474 0.045     NaN
+     c_v05 doe05              safety+combine_weight [n_bp>=100]  68  0.267 -0.011 0.545 0.059     NaN
+raw r 0.168 boot CI [-0.017  0.344]
