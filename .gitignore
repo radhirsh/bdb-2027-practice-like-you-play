@@ -1,0 +1,9 @@
+data/
+data_small/
+.venv/
+*.env
+.env
+kaggle.json
+access_token
+__pycache__/
+*.parquet
