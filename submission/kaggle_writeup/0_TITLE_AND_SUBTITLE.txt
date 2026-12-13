@@ -1,0 +1,13 @@
+TITLE:
+Practice Like You Play: The Combine Go Route Says Something About NFL Play Speed That the 40 Doesn't
+
+(If the title box has a length limit, use: Practice Like You Play: The Combine Go Route Predicts NFL Play Speed)
+
+SUBTITLE:
+The Combine go route predicts regular-season play speed beyond the 40 (n 63 WRs, permutation p .0071)
+
+NOTEBOOK TO ATTACH:
+https://www.kaggle.com/code/sridharsukumar/practice-like-you-play-bdb-2027
+
+PROJECT LINK:
+https://github.com/radhirsh/bdb-2027-practice-like-you-play
