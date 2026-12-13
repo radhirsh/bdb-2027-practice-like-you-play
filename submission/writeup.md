@@ -115,4 +115,4 @@ Teams want production, so we followed the chain with the frozen controls. Game t
 - **Role.** Scheme and quarterback are not modelled, and the outside-only estimate is not significant.
 - **Scope.** The outcome is play speed, not production. Game-likeness holds for top speed only. The official 40 cannot be matched to a tracked rep.
 
-**Data and code.** NFL Big Data Bowl 2027; regular-season games only. The public notebook rebuilds every number, definition and figure from the raw data: [Kaggle notebook](KAGGLE_NOTEBOOK_URL).
+**Data and code.** NFL Big Data Bowl 2027; regular-season games only. The public notebook rebuilds every number, definition and figure from the raw data: [Kaggle notebook](https://www.kaggle.com/code/sridharsukumar/practice-like-you-play-bdb-2027).
